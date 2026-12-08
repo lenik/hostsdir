@@ -23,7 +23,15 @@ local:
 ifeq ($(OS),Windows_NT)
 	cmd.exe /c "$(CURDIR)/build.cmd" -Name "$(NAME)" -Version "$(VERSION)" -SrcDir "$(SRCDIR)"
 else
-	@$(MAKE) -C "$(CURDIR)" wixl
+	@# Optional on Unix; wixl + staged mingw layout is fragile for this package.
+	@if command -v wixl >/dev/null 2>&1; then \
+		$(MAKE) -C "$(CURDIR)" wixl || { \
+			echo "wix: wixl failed; skipping MSI (use Windows build-host)" >&2; \
+			exit 0; \
+		}; \
+	else \
+		echo "wix: skipped (no wixl; use build-host on Windows)" >&2; \
+	fi
 endif
 
 wixl: $(ARTIFACT)
