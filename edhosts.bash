@@ -6,9 +6,13 @@ _edhosts_hostsdir() {
         printf '%s' "$EDHOSTS_DIR"
         return
     fi
-    # Developer checkout: prefer etc/hosts.d beside meson.build
+    # Developer checkout: package root with example/ + hosts.local
     d=$PWD
     while [[ -n $d && $d != / ]]; do
+        if [[ -f $d/meson.build && -d $d/example && -f $d/hosts.local ]]; then
+            printf '%s' "$d"
+            return
+        fi
         if [[ -f $d/meson.build && -d $d/etc/hosts.d ]]; then
             printf '%s' "$d/etc/hosts.d"
             return

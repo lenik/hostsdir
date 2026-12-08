@@ -2,7 +2,7 @@
 
 Fragmented hosts(5) sources under `/etc/hosts.d`, managed with `edhosts(1)`.
 
-Package name: **hostsdir**. Shipped samples: **`etc/hosts.d/`** → `/etc/hosts.d`.
+Package name: **hostsdir**. Shipped samples: **`example/`**, **`hosts.local`**, and **`Makefile`** → `/etc/hosts.d`.
 
 Fragment extension is **`.H`** (also accepts legacy `.h`). Modelines:
 
@@ -35,7 +35,7 @@ DESTDIR=/tmp/stage meson install -C build
 ```bash
 cd editors/vscode
 pnpm install
-pnpm run package          # → hostsdir-0.2.0.vsix
+pnpm run package          # → hostsdir-X.Y.Z.vsix
 # tokens: vsce login; ~/.identity/open-vsx.id for ovsx
 pnpm run publish:vsce
 pnpm run publish:ovsx

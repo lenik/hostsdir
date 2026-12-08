@@ -4,9 +4,8 @@ v{project-version}, {project-year}
 :nofooter:
 :doctype: manpage
 :manmanual: User Commands
-:mansource: hostsdir
+:mansource: hostsdir {project-version}
 :man-linkstyle: pass:[blue R < >]
-:revdate: 2026-12-08
 
 == Name
 
@@ -105,8 +104,8 @@ wildcards in the address.
 == Environment
 
 *EDHOSTS_DIR*::
-  Override the hosts.d directory (default */etc/hosts.d*, or the source tree
-  when running `…/hosts.d/bin/edhosts`).
+  Override the hosts.d directory (default */etc/hosts.d*, or the package root
+  when a source checkout contains *example/* and *hosts.local*).
 
 == Files
 
@@ -134,6 +133,15 @@ Upsert / group::
 Delete::
   `edhosts -addrs 10.0.0.5,1.2.*.4`
   `edhosts -names oldname -f`
+
+== Author
+
+Written by {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+License AGPL-3.0-or-later.
 
 == See also
 

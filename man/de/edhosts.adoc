@@ -1,0 +1,147 @@
+= edhosts(1)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: Benutzerbefehle
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+edhosts - hosts.d-Fragmente bearbeiten und die kombinierte hosts-Datei neu erzeugen
+
+== Synopsis
+
+*edhosts* [_OPTIONS_] [--] [_ENTRIES_...]
+
+== Description
+
+*edhosts* verwaltet fragmentierte hosts-Zuordnungen unter */etc/hosts.d*
+(siehe *hostsdir*(5)). Ohne Argumente öffnet es eine Shell in diesem Verzeichnis
+und erzeugt *a.out* nach dem Beenden neu. Mit *-e* / *--editor* öffnet es einen
+GUI-Editor (*kate*, sonst *code*) und erzeugt nach dem Schließen neu.
+
+Änderungsmodi (*-a*, *-u*, *-d* oder abgeleitete Eintragsformen) ändern Fragmente
+und erzeugen danach neu. *-l* listet Treffer ohne Neuaufbau.
+*-b* / *--build* erzeugt *a.out* ohne Bearbeitung.
+
+In Python 3 implementiert (`edhosts`-Paket unter dem Installationspräfix).
+
+== Options
+
+*-e*, *--editor*::
+  Editor auf dem hosts.d-Baum öffnen; nach dem Schließen neu erzeugen.
+
+*-a*, *--add*::
+  Nur hinzufügen. An die Gruppendatei anhängen; überspringen, wenn die Adresse schon existiert.
+
+*-u*, *--update*::
+  Nur aktualisieren. Namen passender Adressen ersetzen und Zeilen in die Zielgruppe
+  verschieben. Fügt niemals eine neue Adresse hinzu.
+
+*-d*, *--delete*::
+  Ganze Zeilen nach Adresse löschen oder passende Hostnamen aus Zeilen entfernen.
+
+*-l*, *--list*::
+  Passende Zuordnungen als `file:line:` gefolgt von der Zeile auflisten.
+  Ohne _ENTRIES_ alles auflisten (optional mit *-g* eingeschränkt).
+
+*-b*, *--build* [_SRCDIR_]::
+  `_SRCDIR_/a.out` aus `hosts.local` (falls vorhanden) und
+  `**/*.{h,com,net,org,cn}` erzeugen. Standard-_SRCDIR_ ist das aufgelöste hosts-Verzeichnis.
+
+*-g*, *--group*=_NAME_::
+  Zielgruppendatei `_NAME_.H` (Verzeichnisse erlaubt). Standard: `by-date/YYYYmmdd.H`.
+
+*-i*, *--interactive*::
+  Vor dem Löschen bestätigen (Standard, wenn stdin ein TTY ist).
+
+*-f*, *--force*::
+  Löschen nie bestätigen.
+
+*-q*, *--quiet*::
+  Weniger Protokoll (wiederholbar).
+
+*-v*, *--verbose*::
+  Mehr Protokoll (wiederholbar).
+
+*-h*, *--help*::
+  Hilfe anzeigen und beenden.
+
+*--version*::
+  Version anzeigen und beenden.
+
+== Entries
+
+Eintragsformen (Modus abgeleitet, wenn *-a* / *-u* / *-d* / *-l* fehlen):
+
+*_ADDR_=_NAMES_*::
+  Hinzufügen oder aktualisieren (Upsert), z. B. `1.2.3.4=foo,bar.cat`.
+
+*-addrs* _LIST_::
+  Nach Adressen löschen (kommagetrennt; Wildcards erlaubt).
+
+*-names* _LIST_::
+  Nach Namen löschen (kommagetrennt; Wildcards erlaubt).
+
+*/_PATTERN_*::
+  Zeilen auflisten, deren Adresse oder Hostname _PATTERN_ entspricht.
+
+*_GROUP_/_ENTRY_*::
+  Wie *-g* _GROUP_ für diesen Eintrag.
+  Beispiele: `my/1.2.3.4=host`, `lan/gw/10.0.0.1=x`, `my/*`.
+  Bei list/delete auch unter `_GROUP_/` suchen.
+
+Mit explizitem *-d* / *-l* sind auch nackte _ADDR_-, _NAME_- oder `_ADDR_=_NAMES_`-Filter
+erlaubt. Shell-Globs quoten: `edhosts -l 'my/*'`.
+
+Wildcards `*` und `?` sind in Adresse/Name für update, delete und list erlaubt
+(und für Upsert, wenn die Adressseite ein Wildcard ist). Wörtliches *-a* erlaubt
+keine Wildcards in der Adresse.
+
+== Environment
+
+*EDHOSTS_DIR*::
+  hosts.d-Verzeichnis überschreiben (Standard */etc/hosts.d*, oder Paketwurzel,
+  wenn der Quellbaum *example/* und *hosts.local* enthält).
+
+== Files
+
+*/etc/hosts.d*::
+  Fragmentbaum (siehe *hostsdir*(5)).
+
+*/etc/hosts.d/a.out*::
+  Von *make* erzeugte kombinierte hosts-Datei.
+
+*/usr/share/bash-completion/completions/edhosts*::
+  Bash-Completion-Skript.
+
+== Examples
+
+Interaktive Bearbeitung::
+  `edhosts`
+  `edhosts -e`
+
+Upsert / Gruppe::
+  `edhosts 10.0.0.5=app,app.local`
+  `edhosts -a lan/gw/10.0.0.5=app`
+  `edhosts -u '192.168.16.*=gw-new'`
+  `edhosts -l 'my/*'`
+
+Löschen::
+  `edhosts -addrs 10.0.0.5,1.2.*.4`
+  `edhosts -names oldname -f`
+
+== Author
+
+Geschrieben von {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+Lizenz AGPL-3.0-or-later.
+
+== See also
+
+*hostsdir*(5), *hostname*(7), *make*(1)

@@ -91,10 +91,17 @@ install_data(
     rename: 'edhosts',
 )
 
-# Sample / baseline hosts fragments → /etc/hosts.d (DESTDIR-aware)
+# Samples → /etc/hosts.d (DESTDIR-aware): example/ + hosts.local + Makefile
 install_subdir(
-    'etc/hosts.d',
-    install_dir: '/etc',
+    'example',
+    install_dir: '/etc/hosts.d',
+)
+install_data(
+    [
+        'hosts.local',
+        'Makefile',
+    ],
+    install_dir: '/etc/hosts.d',
 )
 
 # Editor language modes (vim / emacs / GtkSourceView / Pluma)
@@ -140,20 +147,20 @@ install_data(
     install_dir: pkgdocdir,
 )
 
+man_asciidoc_attrs = [
+    asciidoctor,
+    '-b', 'manpage',
+    '-a', 'project-version=' + meson.project_version(),
+    '-a', 'project-year=@0@'.format(project_year),
+    '-a', 'project-author=' + project_author,
+    '-a', 'project-email=' + project_email,
+]
+
 custom_target(
     'edhosts-man',
     input: 'man/edhosts.adoc',
     output: 'edhosts.1',
-    command: [
-        asciidoctor,
-        '-b', 'manpage',
-        '-a', 'project-version=' + meson.project_version(),
-        '-a', 'project-year=@0@'.format(project_year),
-        '-a', 'project-author=' + project_author,
-        '-a', 'project-email=' + project_email,
-        '-o', '@OUTPUT@',
-        '@INPUT@',
-    ],
+    command: man_asciidoc_attrs + ['-o', '@OUTPUT@', '@INPUT@'],
     build_by_default: true,
     install: true,
     install_dir: mandir / 'man1',
@@ -163,20 +170,37 @@ custom_target(
     'hostsdir-man',
     input: 'man/hostsdir.5.adoc',
     output: 'hostsdir.5',
-    command: [
-        asciidoctor,
-        '-b', 'manpage',
-        '-a', 'project-version=' + meson.project_version(),
-        '-a', 'project-year=@0@'.format(project_year),
-        '-a', 'project-author=' + project_author,
-        '-a', 'project-email=' + project_email,
-        '-o', '@OUTPUT@',
-        '@INPUT@',
-    ],
+    command: man_asciidoc_attrs + ['-o', '@OUTPUT@', '@INPUT@'],
     build_by_default: true,
     install: true,
     install_dir: mandir / 'man5',
 )
+
+man_i18n_langs = []
+foreach lang : ['fr', 'it', 'de', 'es_MX', 'zh_CN', 'ja', 'ko', 'ar']
+    if fs.is_dir('man' / lang)
+        man_i18n_langs += [lang]
+    endif
+endforeach
+
+foreach lang : man_i18n_langs
+    _edhosts_i18n = custom_target(
+        'edhosts-' + lang + '-man',
+        input: 'man' / lang / 'edhosts.adoc',
+        output: 'edhosts-' + lang + '.1',
+        command: man_asciidoc_attrs + ['-o', '@OUTPUT@', '@INPUT@'],
+        build_by_default: true,
+    )
+    meson.add_install_script(
+        'sh',
+        '-c',
+        'mkdir -p "${DESTDIR:-}$1" && install -m644 "$2" "${DESTDIR:-}$1/$3.1"',
+        '_',
+        mandir / lang / 'man1',
+        _edhosts_i18n,
+        'edhosts',
+    )
+endforeach
 
 test(
     'python-unit',

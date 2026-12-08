@@ -1,0 +1,147 @@
+= edhosts(1)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: Comandi utente
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+edhosts - modificare i frammenti hosts.d e ricostruire il file hosts combinato
+
+== Synopsis
+
+*edhosts* [_OPTIONS_] [--] [_ENTRIES_...]
+
+== Description
+
+*edhosts* gestisce mappature hosts frammentate sotto */etc/hosts.d*
+(vedere *hostsdir*(5)). Senza argomenti apre una shell in quella directory e
+ricostruisce *a.out* all'uscita. Con *-e* / *--editor* apre un editor grafico
+(*kate*, altrimenti *code*) e ricostruisce alla chiusura.
+
+Le modalità di modifica (*-a*, *-u*, *-d*, o forme di voce dedotte) cambiano i
+frammenti e poi ricostruiscono. *-l* elenca le corrispondenze senza ricostruire.
+*-b* / *--build* costruisce *a.out* senza modificare.
+
+Implementato in Python 3 (pacchetto `edhosts` sotto il prefisso di installazione).
+
+== Options
+
+*-e*, *--editor*::
+  Aprire un editor sull'albero hosts.d; ricostruire dopo la chiusura.
+
+*-a*, *--add*::
+  Solo aggiunta. Accoda al file di gruppo; salta se l'indirizzo esiste già.
+
+*-u*, *--update*::
+  Solo aggiornamento. Sostituisce i nomi sugli indirizzi corrispondenti e sposta
+  quelle righe nel file di gruppo di destinazione. Non aggiunge mai un nuovo indirizzo.
+
+*-d*, *--delete*::
+  Elimina intere righe per indirizzo, oppure toglie gli hostname corrispondenti.
+
+*-l*, *--list*::
+  Elenca le mappature come `file:line:` seguito dalla riga.
+  Senza _ENTRIES_, elenca tutto (opzionalmente limitato da *-g*).
+
+*-b*, *--build* [_SRCDIR_]::
+  Costruisce `_SRCDIR_/a.out` da `hosts.local` (se presente) e
+  `**/*.{h,com,net,org,cn}`. _SRCDIR_ predefinito: directory hosts risolta.
+
+*-g*, *--group*=_NAME_::
+  File di gruppo `_NAME_.H` (directory ammesse). Predefinito: `by-date/YYYYmmdd.H`.
+
+*-i*, *--interactive*::
+  Confermare prima di eliminare (predefinito se stdin è un tty).
+
+*-f*, *--force*::
+  Non confermare mai l'eliminazione.
+
+*-q*, *--quiet*::
+  Meno registrazione (ripetibile).
+
+*-v*, *--verbose*::
+  Più registrazione (ripetibile).
+
+*-h*, *--help*::
+  Mostrare l'aiuto e uscire.
+
+*--version*::
+  Mostrare la versione e uscire.
+
+== Entries
+
+Forme di voce (modalità dedotta se *-a* / *-u* / *-d* / *-l* sono omessi):
+
+*_ADDR_=_NAMES_*::
+  Aggiungere o aggiornare (upsert), es. `1.2.3.4=foo,bar.cat`.
+
+*-addrs* _LIST_::
+  Eliminare per indirizzi (separati da virgola; wildcard ammessi).
+
+*-names* _LIST_::
+  Eliminare per nomi (separati da virgola; wildcard ammessi).
+
+*/_PATTERN_*::
+  Elencare le righe il cui indirizzo o hostname corrisponde a _PATTERN_.
+
+*_GROUP_/_ENTRY_*::
+  Come *-g* _GROUP_ per quella voce.
+  Esempi: `my/1.2.3.4=host`, `lan/gw/10.0.0.1=x`, `my/*`.
+  Per list/delete cerca anche sotto `_GROUP_/`.
+
+Con *-d* / *-l* espliciti sono accettati anche filtri nudi _ADDR_, _NAME_ o
+`_ADDR_=_NAMES_`. Mettere tra virgolette i glob della shell: `edhosts -l 'my/*'`.
+
+I wildcard `*` e `?` sono ammessi in indirizzo/nome per update, delete e list
+(e per upsert se il lato indirizzo è un wildcard). Il *-a* letterale non consente
+wildcard nell'indirizzo.
+
+== Environment
+
+*EDHOSTS_DIR*::
+  Sovrascrive la directory hosts.d (predefinita */etc/hosts.d*, oppure la radice
+  del pacchetto se il checkout contiene *example/* e *hosts.local*).
+
+== Files
+
+*/etc/hosts.d*::
+  Albero dei frammenti (vedere *hostsdir*(5)).
+
+*/etc/hosts.d/a.out*::
+  File hosts combinato prodotto da *make*.
+
+*/usr/share/bash-completion/completions/edhosts*::
+  Script di completamento Bash.
+
+== Examples
+
+Modifica interattiva::
+  `edhosts`
+  `edhosts -e`
+
+Upsert / gruppo::
+  `edhosts 10.0.0.5=app,app.local`
+  `edhosts -a lan/gw/10.0.0.5=app`
+  `edhosts -u '192.168.16.*=gw-new'`
+  `edhosts -l 'my/*'`
+
+Eliminazione::
+  `edhosts -addrs 10.0.0.5,1.2.*.4`
+  `edhosts -names oldname -f`
+
+== Author
+
+Scritto da {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+Licenza AGPL-3.0-or-later.
+
+== See also
+
+*hostsdir*(5), *hostname*(7), *make*(1)

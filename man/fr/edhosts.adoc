@@ -1,0 +1,147 @@
+= edhosts(1)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: Commandes utilisateur
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+edhosts - éditer les fragments hosts.d et reconstruire le fichier hosts combiné
+
+== Synopsis
+
+*edhosts* [_OPTIONS_] [--] [_ENTRIES_...]
+
+== Description
+
+*edhosts* gère des correspondances hosts fragmentées sous */etc/hosts.d*
+(voir *hostsdir*(5)). Sans argument, il ouvre un shell dans ce répertoire et
+reconstruit *a.out* à la sortie. Avec *-e* / *--editor*, il ouvre un éditeur
+graphique (*kate*, sinon *code*) et reconstruit à la fermeture.
+
+Les modes de mutation (*-a*, *-u*, *-d*, ou formes d'entrées déduites) modifient
+les fragments puis reconstruisent. *-l* liste les correspondances sans reconstruire.
+*-b* / *--build* construit *a.out* sans éditer.
+
+Implémenté en Python 3 (paquet `edhosts` sous le préfixe d'installation).
+
+== Options
+
+*-e*, *--editor*::
+  Ouvre un éditeur sur l'arbre hosts.d ; reconstruit après fermeture.
+
+*-a*, *--add*::
+  Ajout uniquement. Ajoute au fichier de groupe ; ignore si l'adresse existe déjà.
+
+*-u*, *--update*::
+  Mise à jour uniquement. Remplace les noms des adresses correspondantes et déplace
+  ces lignes dans le fichier de groupe cible. N'ajoute jamais une nouvelle adresse.
+
+*-d*, *--delete*::
+  Supprime des lignes entières par adresse, ou retire les noms d'hôte correspondants.
+
+*-l*, *--list*::
+  Liste les correspondances sous la forme `file:line:` suivie de la ligne.
+  Sans _ENTRIES_, liste tout (éventuellement limité par *-g*).
+
+*-b*, *--build* [_SRCDIR_]::
+  Construit `_SRCDIR_/a.out` à partir de `hosts.local` (si présent) et
+  `**/*.{h,com,net,org,cn}`. _SRCDIR_ par défaut : répertoire hosts résolu.
+
+*-g*, *--group*=_NAME_::
+  Fichier de groupe `_NAME_.H` (répertoires autorisés). Défaut : `by-date/YYYYmmdd.H`.
+
+*-i*, *--interactive*::
+  Confirmer avant suppression (défaut si stdin est un tty).
+
+*-f*, *--force*::
+  Ne jamais confirmer la suppression.
+
+*-q*, *--quiet*::
+  Moins de journalisation (répétable).
+
+*-v*, *--verbose*::
+  Plus de journalisation (répétable).
+
+*-h*, *--help*::
+  Afficher l'aide et quitter.
+
+*--version*::
+  Afficher la version et quitter.
+
+== Entries
+
+Formes d'entrée (mode déduit si *-a* / *-u* / *-d* / *-l* sont omis) :
+
+*_ADDR_=_NAMES_*::
+  Ajout ou mise à jour (upsert), p. ex. `1.2.3.4=foo,bar.cat`.
+
+*-addrs* _LIST_::
+  Suppression par adresses (séparées par des virgules ; jokers autorisés).
+
+*-names* _LIST_::
+  Suppression par noms (séparées par des virgules ; jokers autorisés).
+
+*/_PATTERN_*::
+  Lister les lignes dont l'adresse ou le nom d'hôte correspond à _PATTERN_.
+
+*_GROUP_/_ENTRY_*::
+  Équivalent à *-g* _GROUP_ pour cette entrée.
+  Exemples : `my/1.2.3.4=host`, `lan/gw/10.0.0.1=x`, `my/*`.
+  Pour list/delete, cherche aussi sous `_GROUP_/`.
+
+Avec *-d* / *-l* explicites, les filtres nus _ADDR_, _NAME_ ou `_ADDR_=_NAMES_`
+sont acceptés. Protégez les jokers du shell : `edhosts -l 'my/*'`.
+
+Les jokers `*` et `?` sont autorisés dans adresse/nom pour update, delete et list
+(et pour upsert si le côté adresse est un joker). Le *-a* littéral n'autorise pas
+de jokers dans l'adresse.
+
+== Environment
+
+*EDHOSTS_DIR*::
+  Remplace le répertoire hosts.d (défaut */etc/hosts.d*, ou la racine du paquet
+  si la copie source contient *example/* et *hosts.local*).
+
+== Files
+
+*/etc/hosts.d*::
+  Arbre de fragments (voir *hostsdir*(5)).
+
+*/etc/hosts.d/a.out*::
+  Fichier hosts combiné produit par *make*.
+
+*/usr/share/bash-completion/completions/edhosts*::
+  Script de complétion Bash.
+
+== Examples
+
+Édition interactive::
+  `edhosts`
+  `edhosts -e`
+
+Upsert / groupe::
+  `edhosts 10.0.0.5=app,app.local`
+  `edhosts -a lan/gw/10.0.0.5=app`
+  `edhosts -u '192.168.16.*=gw-new'`
+  `edhosts -l 'my/*'`
+
+Suppression::
+  `edhosts -addrs 10.0.0.5,1.2.*.4`
+  `edhosts -names oldname -f`
+
+== Author
+
+Écrit par {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+Licence AGPL-3.0-or-later.
+
+== See also
+
+*hostsdir*(5), *hostname*(7), *make*(1)

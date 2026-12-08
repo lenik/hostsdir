@@ -54,6 +54,7 @@ meson install -C build --destdir=%{buildroot}
 %{_datadir}/bash-completion/completions/edhosts
 %{_mandir}/man1/edhosts.1*
 %{_mandir}/man5/hostsdir.5*
+%{_mandir}/*/man1/edhosts.1*
 %config(noreplace) %{_sysconfdir}/hosts.d/
 %{_datadir}/vim/*
 %{_datadir}/emacs/*

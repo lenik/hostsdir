@@ -1,0 +1,144 @@
+= edhosts(1)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: أوامر المستخدم
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+edhosts - تحرير أجزاء hosts.d وإعادة بناء ملف hosts المدمج
+
+== Synopsis
+
+*edhosts* [_OPTIONS_] [--] [_ENTRIES_...]
+
+== Description
+
+يدير *edhosts* تعيينات hosts مجزأة تحت */etc/hosts.d* (انظر *hostsdir*(5)).
+بدون معاملات يفتح صدفة في ذلك المجلد ويعيد بناء *a.out* بعد الخروج.
+مع *-e* / *--editor* يفتح محرراً رسومياً (*kate*، وإلا *code*) ويعيد البناء عند الإغلاق.
+
+أوضاع التغيير (*-a*، *-u*، *-d*، أو أشكال إدخال مستنتجة) تعدّل الأجزاء ثم تعيد البناء.
+*-l* يسرد التطابقات دون إعادة بناء. *-b* / *--build* يبني *a.out* دون تحرير.
+
+مُنفَّذ بـ Python 3 (حزمة `edhosts` تحت بادئة التثبيت).
+
+== Options
+
+*-e*, *--editor*::
+  فتح محرر على شجرة hosts.d؛ إعادة البناء بعد الإغلاق.
+
+*-a*, *--add*::
+  إضافة فقط. يُلحق بملف المجموعة؛ يتخطى إن وُجد العنوان مسبقاً.
+
+*-u*, *--update*::
+  تحديث فقط. يستبدل الأسماء على العناوين المطابقة وينقل تلك الأسطر إلى ملف
+  المجموعة الهدف. لا يضيف عنواناً جديداً أبداً.
+
+*-d*, *--delete*::
+  حذف أسطر كاملة حسب العنوان، أو إزالة أسماء المضيف المطابقة من الأسطر.
+
+*-l*, *--list*::
+  سرد التعيينات كـ `file:line:` متبوعاً بالسطر.
+  بدون _ENTRIES_ يسرد الكل (يمكن تقييده بـ *-g*).
+
+*-b*, *--build* [_SRCDIR_]::
+  بناء `_SRCDIR_/a.out` من `hosts.local` (إن وُجد) و`**/*.{h,com,net,org,cn}`.
+  _SRCDIR_ الافتراضي هو مجلد hosts المحلول.
+
+*-g*, *--group*=_NAME_::
+  ملف المجموعة `_NAME_.H` (المجلدات مسموحة). الافتراضي: `by-date/YYYYmmdd.H`.
+
+*-i*, *--interactive*::
+  التأكيد قبل الحذف (افتراضي عندما يكون stdin طرفية).
+
+*-f*, *--force*::
+  عدم التأكيد على الحذف أبداً.
+
+*-q*, *--quiet*::
+  تقليل السجل (قابل للتكرار).
+
+*-v*, *--verbose*::
+  زيادة السجل (قابل للتكرار).
+
+*-h*, *--help*::
+  عرض المساعدة والخروج.
+
+*--version*::
+  عرض الإصدار والخروج.
+
+== Entries
+
+أشكال الإدخال (يُستنتج الوضع عند حذف *-a* / *-u* / *-d* / *-l*):
+
+*_ADDR_=_NAMES_*::
+  إضافة أو تحديث (upsert)، مثل `1.2.3.4=foo,bar.cat`.
+
+*-addrs* _LIST_::
+  حذف حسب العناوين (مفصولة بفواصل؛ أحرف البدل مسموحة).
+
+*-names* _LIST_::
+  حذف حسب الأسماء (مفصولة بفواصل؛ أحرف البدل مسموحة).
+
+*/_PATTERN_*::
+  سرد الأسطر التي يطابق عنوانها أو اسم مضيفها _PATTERN_.
+
+*_GROUP_/_ENTRY_*::
+  مثل *-g* _GROUP_ لذلك الإدخال.
+  أمثلة: `my/1.2.3.4=host`، `lan/gw/10.0.0.1=x`، `my/*`.
+  لـ list/delete يبحث أيضاً تحت `_GROUP_/`.
+
+مع *-d* / *-l* الصريحين تُقبل أيضاً مرشحات عارية _ADDR_ أو _NAME_ أو `_ADDR_=_NAMES_`.
+ضع علامات اقتباس لأحرف بدل الصدفة: `edhosts -l 'my/*'`.
+
+أحرف البدل `*` و`?` مسموحة في العنوان/الاسم للتحديث والحذف والسرد
+(ولـ upsert عندما يكون جانب العنوان بدلًا). *-a* الحرفي لا يسمح ببدائل في العنوان.
+
+== Environment
+
+*EDHOSTS_DIR*::
+  يتجاوز مجلد hosts.d (الافتراضي */etc/hosts.d*، أو جذر الحزمة عندما يحتوي
+  شجرة المصدر على *example/* و*hosts.local*).
+
+== Files
+
+*/etc/hosts.d*::
+  شجرة الأجزاء (انظر *hostsdir*(5)).
+
+*/etc/hosts.d/a.out*::
+  ملف hosts المدمج الذي ينتجه *make*.
+
+*/usr/share/bash-completion/completions/edhosts*::
+  سكربت إكمال Bash.
+
+== Examples
+
+تحرير تفاعلي::
+  `edhosts`
+  `edhosts -e`
+
+Upsert / مجموعة::
+  `edhosts 10.0.0.5=app,app.local`
+  `edhosts -a lan/gw/10.0.0.5=app`
+  `edhosts -u '192.168.16.*=gw-new'`
+  `edhosts -l 'my/*'`
+
+حذف::
+  `edhosts -addrs 10.0.0.5,1.2.*.4`
+  `edhosts -names oldname -f`
+
+== Author
+
+كتبه {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+الترخيص AGPL-3.0-or-later.
+
+== See also
+
+*hostsdir*(5), *hostname*(7), *make*(1)

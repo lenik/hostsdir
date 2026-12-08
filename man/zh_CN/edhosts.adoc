@@ -1,0 +1,143 @@
+= edhosts(1)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: 用户命令
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+edhosts - 编辑 hosts.d 片段并重建合并后的 hosts 文件
+
+== Synopsis
+
+*edhosts* [_OPTIONS_] [--] [_ENTRIES_...]
+
+== Description
+
+*edhosts* 管理 */etc/hosts.d* 下的分段 hosts 映射（见 *hostsdir*(5)）。
+无参数时在该目录打开 shell，退出后重建 *a.out*。使用 *-e* / *--editor* 时打开
+图形编辑器（*kate*，否则 *code*），关闭后重建。
+
+变更模式（*-a*、*-u*、*-d*，或可推断的条目形式）会修改片段文件并重建。
+*-l* 只列出匹配项，不重建。*-b* / *--build* 仅构建 *a.out*，不编辑。
+
+以 Python 3 实现（安装目录下的 `edhosts` 包）。
+
+== Options
+
+*-e*, *--editor*::
+  在 hosts.d 树上打开编辑器；关闭后重建。
+
+*-a*, *--add*::
+  仅添加。追加到分组文件；若地址已在任意处存在则跳过。
+
+*-u*, *--update*::
+  仅更新。替换匹配地址上的名称，并将这些行移入目标分组文件。从不新增地址。
+
+*-d*, *--delete*::
+  按地址删除整行，或从行中去掉匹配的主机名。
+
+*-l*, *--list*::
+  列出匹配映射，格式为 `file:line:` 后跟该行。
+  无 _ENTRIES_ 时列出全部（可用 *-g* 限定范围）。
+
+*-b*, *--build* [_SRCDIR_]::
+  由 `hosts.local`（若有）与 `**/*.{h,com,net,org,cn}` 构建 `_SRCDIR_/a.out`。
+  默认 _SRCDIR_ 为解析后的 hosts 目录。
+
+*-g*, *--group*=_NAME_::
+  目标分组文件 `_NAME_.H`（允许目录）。默认：`by-date/YYYYmmdd.H`。
+
+*-i*, *--interactive*::
+  删除前确认（stdin 为 tty 时默认）。
+
+*-f*, *--force*::
+  删除从不确认。
+
+*-q*, *--quiet*::
+  减少日志（可重复）。
+
+*-v*, *--verbose*::
+  增加日志（可重复）。
+
+*-h*, *--help*::
+  显示帮助并退出。
+
+*--version*::
+  显示版本并退出。
+
+== Entries
+
+条目形式（省略 *-a* / *-u* / *-d* / *-l* 时可推断模式）：
+
+*_ADDR_=_NAMES_*::
+  添加或更新（upsert），例如 `1.2.3.4=foo,bar.cat`。
+
+*-addrs* _LIST_::
+  按地址删除（逗号分隔；允许通配符）。
+
+*-names* _LIST_::
+  按名称删除（逗号分隔；允许通配符）。
+
+*/_PATTERN_*::
+  列出地址或主机名匹配 _PATTERN_ 的行。
+
+*_GROUP_/_ENTRY_*::
+  等价于对该条目使用 *-g* _GROUP_。
+  示例：`my/1.2.3.4=host`、`lan/gw/10.0.0.1=x`、`my/*`。
+  对 list/delete，还会搜索 `_GROUP_/` 下的文件。
+
+显式 *-d* / *-l* 时，也接受裸 _ADDR_、_NAME_ 或 `_ADDR_=_NAMES_` 过滤器。
+请为 shell 通配符加引号：`edhosts -l 'my/*'`。
+
+更新、删除、列出时，地址/名称允许通配符 `*` 与 `?`
+（地址侧为通配符时 upsert 也可）。字面 *-a* 不允许地址通配符。
+
+== Environment
+
+*EDHOSTS_DIR*::
+  覆盖 hosts.d 目录（默认 */etc/hosts.d*；若源码检出含 *example/* 与
+  *hosts.local*，则为包根目录）。
+
+== Files
+
+*/etc/hosts.d*::
+  片段树（见 *hostsdir*(5)）。
+
+*/etc/hosts.d/a.out*::
+  由 *make* 生成的合并 hosts 文件。
+
+*/usr/share/bash-completion/completions/edhosts*::
+  Bash 补全脚本。
+
+== Examples
+
+交互编辑::
+  `edhosts`
+  `edhosts -e`
+
+Upsert / 分组::
+  `edhosts 10.0.0.5=app,app.local`
+  `edhosts -a lan/gw/10.0.0.5=app`
+  `edhosts -u '192.168.16.*=gw-new'`
+  `edhosts -l 'my/*'`
+
+删除::
+  `edhosts -addrs 10.0.0.5,1.2.*.4`
+  `edhosts -names oldname -f`
+
+== Author
+
+由 {project-author} <{project-email}> 编写。
+
+== Copyright
+
+Copyright \(C) {project-year}.
+许可证 AGPL-3.0-or-later。
+
+== See also
+
+*hostsdir*(5), *hostname*(7), *make*(1)

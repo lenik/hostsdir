@@ -1,3 +1,15 @@
+hostsdir (0.4.0) unstable; urgency=medium
+
+  * Ship samples from example/ into /etc/hosts.d; drop duplicated
+    etc/hosts.d tree.
+  * Put project version in man page mansource (TH source field).
+  * Add L1 whole-document edhosts(1) man translations (fr it de es_MX
+    zh_CN ja ko ar).
+  * Resolve checkout hostsdir from package root (example/ +
+    hosts.local).
+
+ -- Lenik (谢继雷) <hostsdir@bodz.net>  Tue, 08 Dec 2026 14:36:30 +0800
+
 hostsdir (0.3.0) unstable; urgency=medium
 
   * Rewrite edhosts in modular Python 3; drop my-data checkout path.

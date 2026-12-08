@@ -26,7 +26,7 @@ def find_pkg_root(start: Path) -> Path | None:
 
 
 def resolve_hostsdir(script_path: Path | None = None) -> Path:
-    """EDHOSTS_DIR, else /etc/hosts.d (or package etc/hosts.d in a checkout)."""
+    """EDHOSTS_DIR, else /etc/hosts.d (or package root samples in a checkout)."""
     env = os.environ.get("EDHOSTS_DIR")
     if env:
         return Path(env)
@@ -39,12 +39,12 @@ def resolve_hostsdir(script_path: Path | None = None) -> Path:
     root = find_pkg_root(Path.cwd())
     if root is not None and root not in candidates:
         candidates.append(root)
-    checkout = Path("/etc/hosts.d")
-    if (checkout / "meson.build").is_file() and (checkout / "VERSION").is_file():
-        if checkout not in candidates:
-            candidates.append(checkout)
 
     for root in candidates:
+        # Source checkout: example/ + hosts.local at package root → install to /etc/hosts.d
+        if (root / "example").is_dir() and (root / "hosts.local").is_file():
+            return root
+        # Legacy layout (etc/hosts.d samples)
         sample = root / "etc" / "hosts.d"
         if sample.is_dir():
             return sample

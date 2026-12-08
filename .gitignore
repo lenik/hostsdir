@@ -128,9 +128,10 @@ target/
 v-store
 
 .keep-old/
-etc/hosts.d/a.out
 build/
 
 .cursor/
 .pnpm-store/
 *.vsix
+
+!debian/hostsdir.substvars

@@ -1,0 +1,147 @@
+= edhosts(1)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: Comandos de usuario
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+edhosts - editar fragmentos hosts.d y reconstruir el archivo hosts combinado
+
+== Synopsis
+
+*edhosts* [_OPTIONS_] [--] [_ENTRIES_...]
+
+== Description
+
+*edhosts* administra asignaciones hosts fragmentadas bajo */etc/hosts.d*
+(vea *hostsdir*(5)). Sin argumentos abre un shell en ese directorio y
+reconstruye *a.out* al salir. Con *-e* / *--editor* abre un editor gráfico
+(*kate*, si no *code*) y reconstruye al cerrar.
+
+Los modos de cambio (*-a*, *-u*, *-d*, o formas de entrada inferidas) modifican
+fragmentos y luego reconstruyen. *-l* lista coincidencias sin reconstruir.
+*-b* / *--build* construye *a.out* sin editar.
+
+Implementado en Python 3 (paquete `edhosts` bajo el prefijo de instalación).
+
+== Options
+
+*-e*, *--editor*::
+  Abrir un editor sobre el árbol hosts.d; reconstruir al cerrar.
+
+*-a*, *--add*::
+  Solo agregar. Anexa al archivo de grupo; omite si la dirección ya existe.
+
+*-u*, *--update*::
+  Solo actualizar. Reemplaza nombres en direcciones coincidentes y mueve esas
+  líneas al archivo de grupo destino. Nunca agrega una dirección nueva.
+
+*-d*, *--delete*::
+  Borrar líneas completas por dirección, o quitar nombres de host coincidentes.
+
+*-l*, *--list*::
+  Listar asignaciones como `file:line:` seguido de la línea.
+  Sin _ENTRIES_, listar todo (opcionalmente acotado con *-g*).
+
+*-b*, *--build* [_SRCDIR_]::
+  Construir `_SRCDIR_/a.out` desde `hosts.local` (si existe) y
+  `**/*.{h,com,net,org,cn}`. _SRCDIR_ predeterminado: directorio hosts resuelto.
+
+*-g*, *--group*=_NAME_::
+  Archivo de grupo `_NAME_.H` (se permiten directorios). Predeterminado: `by-date/YYYYmmdd.H`.
+
+*-i*, *--interactive*::
+  Confirmar antes de borrar (predeterminado si stdin es un tty).
+
+*-f*, *--force*::
+  Nunca confirmar el borrado.
+
+*-q*, *--quiet*::
+  Menos registro (repetible).
+
+*-v*, *--verbose*::
+  Más registro (repetible).
+
+*-h*, *--help*::
+  Mostrar ayuda y salir.
+
+*--version*::
+  Mostrar versión y salir.
+
+== Entries
+
+Formas de entrada (modo inferido si se omiten *-a* / *-u* / *-d* / *-l*):
+
+*_ADDR_=_NAMES_*::
+  Agregar o actualizar (upsert), p. ej. `1.2.3.4=foo,bar.cat`.
+
+*-addrs* _LIST_::
+  Borrar por direcciones (separadas por coma; comodines permitidos).
+
+*-names* _LIST_::
+  Borrar por nombres (separados por coma; comodines permitidos).
+
+*/_PATTERN_*::
+  Listar líneas cuya dirección o nombre de host coincida con _PATTERN_.
+
+*_GROUP_/_ENTRY_*::
+  Igual que *-g* _GROUP_ para esa entrada.
+  Ejemplos: `my/1.2.3.4=host`, `lan/gw/10.0.0.1=x`, `my/*`.
+  En list/delete también busca bajo `_GROUP_/`.
+
+Con *-d* / *-l* explícitos se aceptan filtros desnudos _ADDR_, _NAME_ o
+`_ADDR_=_NAMES_`. Cite los globs del shell: `edhosts -l 'my/*'`.
+
+Los comodines `*` y `?` se permiten en dirección/nombre para update, delete y list
+(y para upsert si el lado de la dirección es un comodín). El *-a* literal no
+permite comodines en la dirección.
+
+== Environment
+
+*EDHOSTS_DIR*::
+  Sustituye el directorio hosts.d (predeterminado */etc/hosts.d*, o la raíz del
+  paquete si el árbol fuente tiene *example/* y *hosts.local*).
+
+== Files
+
+*/etc/hosts.d*::
+  Árbol de fragmentos (vea *hostsdir*(5)).
+
+*/etc/hosts.d/a.out*::
+  Archivo hosts combinado producido por *make*.
+
+*/usr/share/bash-completion/completions/edhosts*::
+  Script de completado Bash.
+
+== Examples
+
+Edición interactiva::
+  `edhosts`
+  `edhosts -e`
+
+Upsert / grupo::
+  `edhosts 10.0.0.5=app,app.local`
+  `edhosts -a lan/gw/10.0.0.5=app`
+  `edhosts -u '192.168.16.*=gw-new'`
+  `edhosts -l 'my/*'`
+
+Borrar::
+  `edhosts -addrs 10.0.0.5,1.2.*.4`
+  `edhosts -names oldname -f`
+
+== Author
+
+Escrito por {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+Licencia AGPL-3.0-or-later.
+
+== See also
+
+*hostsdir*(5), *hostname*(7), *make*(1)

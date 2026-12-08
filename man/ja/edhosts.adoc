@@ -1,0 +1,143 @@
+= edhosts(1)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: ユーザーコマンド
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+edhosts - hosts.d 断片を編集し、結合した hosts ファイルを再構築する
+
+== Synopsis
+
+*edhosts* [_OPTIONS_] [--] [_ENTRIES_...]
+
+== Description
+
+*edhosts* は */etc/hosts.d* 配下の分割 hosts マッピングを管理します（*hostsdir*(5) 参照）。
+引数なしではそのディレクトリでシェルを開き、終了後に *a.out* を再構築します。
+*-e* / *--editor* では GUI エディタ（*kate*、なければ *code*）を開き、閉じた後に再構築します。
+
+変更モード（*-a*、*-u*、*-d*、または推定できるエントリ形式）は断片を変更してから再構築します。
+*-l* は一致を一覧するだけで再構築しません。*-b* / *--build* は編集せず *a.out* だけ作ります。
+
+Python 3 実装です（インストール先の `edhosts` パッケージ）。
+
+== Options
+
+*-e*, *--editor*::
+  hosts.d ツリーをエディタで開く。閉じた後に再構築。
+
+*-a*, *--add*::
+  追加のみ。グループファイルへ追記。アドレスが既にあればスキップ。
+
+*-u*, *--update*::
+  更新のみ。一致するアドレスの名前を置き換え、行を対象グループへ移す。新規アドレスは追加しない。
+
+*-d*, *--delete*::
+  アドレスで行全体を削除、または一致ホスト名を行から除去。
+
+*-l*, *--list*::
+  一致マッピングを `file:line:` と行内容で表示。
+  _ENTRIES_ なしならすべて（*-g* で範囲指定可）。
+
+*-b*, *--build* [_SRCDIR_]::
+  `hosts.local`（あれば）と `**/*.{h,com,net,org,cn}` から `_SRCDIR_/a.out` を構築。
+  既定の _SRCDIR_ は解決済み hosts ディレクトリ。
+
+*-g*, *--group*=_NAME_::
+  対象グループ `_NAME_.H`（ディレクトリ可）。既定: `by-date/YYYYmmdd.H`。
+
+*-i*, *--interactive*::
+  削除前に確認（stdin が tty のとき既定）。
+
+*-f*, *--force*::
+  削除を確認しない。
+
+*-q*, *--quiet*::
+  ログを減らす（繰り返し可）。
+
+*-v*, *--verbose*::
+  ログを増やす（繰り返し可）。
+
+*-h*, *--help*::
+  ヘルプを表示して終了。
+
+*--version*::
+  版を表示して終了。
+
+== Entries
+
+エントリ形式（*-a* / *-u* / *-d* / *-l* 省略時はモード推定）:
+
+*_ADDR_=_NAMES_*::
+  追加または更新（upsert）。例: `1.2.3.4=foo,bar.cat`。
+
+*-addrs* _LIST_::
+  アドレスで削除（カンマ区切り、ワイルドカード可）。
+
+*-names* _LIST_::
+  名前で削除（カンマ区切り、ワイルドカード可）。
+
+*/_PATTERN_*::
+  アドレスまたはホスト名が _PATTERN_ に一致する行を一覧。
+
+*_GROUP_/_ENTRY_*::
+  そのエントリに対する *-g* _GROUP_ と同じ。
+  例: `my/1.2.3.4=host`、`lan/gw/10.0.0.1=x`、`my/*`。
+  list/delete では `_GROUP_/` 配下も検索。
+
+明示的な *-d* / *-l* では裸の _ADDR_、_NAME_、`_ADDR_=_NAMES_` フィルタも可。
+シェルのグロブは引用符で: `edhosts -l 'my/*'`。
+
+更新・削除・一覧ではアドレス/名前に `*` と `?` を使えます
+（アドレス側がワイルドカードなら upsert も可）。リテラル *-a* ではアドレスにワイルドカード不可。
+
+== Environment
+
+*EDHOSTS_DIR*::
+  hosts.d を上書き（既定 */etc/hosts.d*。ソースに *example/* と *hosts.local* があれば
+  パッケージルート）。
+
+== Files
+
+*/etc/hosts.d*::
+  断片ツリー（*hostsdir*(5) 参照）。
+
+*/etc/hosts.d/a.out*::
+  *make* が作る結合 hosts ファイル。
+
+*/usr/share/bash-completion/completions/edhosts*::
+  Bash 補完スクリプト。
+
+== Examples
+
+対話編集::
+  `edhosts`
+  `edhosts -e`
+
+Upsert / グループ::
+  `edhosts 10.0.0.5=app,app.local`
+  `edhosts -a lan/gw/10.0.0.5=app`
+  `edhosts -u '192.168.16.*=gw-new'`
+  `edhosts -l 'my/*'`
+
+削除::
+  `edhosts -addrs 10.0.0.5,1.2.*.4`
+  `edhosts -names oldname -f`
+
+== Author
+
+{project-author} <{project-email}> が作成。
+
+== Copyright
+
+Copyright \(C) {project-year}.
+License AGPL-3.0-or-later.
+
+== See also
+
+*hostsdir*(5), *hostname*(7), *make*(1)

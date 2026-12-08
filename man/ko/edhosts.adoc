@@ -1,0 +1,143 @@
+= edhosts(1)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: 사용자 명령
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+edhosts - hosts.d 조각을 편집하고 합쳐진 hosts 파일을 다시 만듦
+
+== Synopsis
+
+*edhosts* [_OPTIONS_] [--] [_ENTRIES_...]
+
+== Description
+
+*edhosts*는 */etc/hosts.d* 아래의 조각난 hosts 매핑을 관리합니다(*hostsdir*(5) 참고).
+인자 없이 실행하면 그 디렉터리에서 셸을 열고, 종료 후 *a.out*을 다시 만듭니다.
+*-e* / *--editor*는 GUI 편집기(*kate*, 없으면 *code*)를 열고 닫힌 뒤 다시 만듭니다.
+
+변경 모드(*-a*, *-u*, *-d*, 또는 추론 가능한 항목 형태)는 조각 파일을 바꾼 뒤 다시 만듭니다.
+*-l*은 일치 항목만 나열하고 다시 만들지 않습니다. *-b* / *--build*는 편집 없이 *a.out*만 만듭니다.
+
+Python 3으로 구현되었습니다(설치 경로의 `edhosts` 패키지).
+
+== Options
+
+*-e*, *--editor*::
+  hosts.d 트리를 편집기로 연 뒤, 닫으면 다시 빌드.
+
+*-a*, *--add*::
+  추가만. 그룹 파일에 덧붙임. 주소가 이미 있으면 건너뜀.
+
+*-u*, *--update*::
+  갱신만. 일치 주소의 이름을 바꾸고 해당 줄을 대상 그룹으로 옮김. 새 주소는 추가하지 않음.
+
+*-d*, *--delete*::
+  주소로 줄 전체를 지우거나, 일치 호스트명을 줄에서 제거.
+
+*-l*, *--list*::
+  일치 매핑을 `file:line:` 뒤에 줄 내용으로 표시.
+  _ENTRIES_가 없으면 전부(*-g*로 범위 가능).
+
+*-b*, *--build* [_SRCDIR_]::
+  `hosts.local`(있으면)과 `**/*.{h,com,net,org,cn}`로 `_SRCDIR_/a.out` 생성.
+  기본 _SRCDIR_은 해석된 hosts 디렉터리.
+
+*-g*, *--group*=_NAME_::
+  대상 그룹 `_NAME_.H`(디렉터리 허용). 기본: `by-date/YYYYmmdd.H`.
+
+*-i*, *--interactive*::
+  삭제 전 확인(stdin이 tty일 때 기본).
+
+*-f*, *--force*::
+  삭제 확인 안 함.
+
+*-q*, *--quiet*::
+  로그 줄임(반복 가능).
+
+*-v*, *--verbose*::
+  로그 늘림(반복 가능).
+
+*-h*, *--help*::
+  도움말을 보이고 종료.
+
+*--version*::
+  버전을 보이고 종료.
+
+== Entries
+
+항목 형식(*-a* / *-u* / *-d* / *-l* 생략 시 모드 추론):
+
+*_ADDR_=_NAMES_*::
+  추가 또는 갱신(upsert). 예: `1.2.3.4=foo,bar.cat`.
+
+*-addrs* _LIST_::
+  주소로 삭제(쉼표 구분, 와일드카드 가능).
+
+*-names* _LIST_::
+  이름으로 삭제(쉼표 구분, 와일드카드 가능).
+
+*/_PATTERN_*::
+  주소 또는 호스트명이 _PATTERN_과 맞는 줄 나열.
+
+*_GROUP_/_ENTRY_*::
+  해당 항목에 *-g* _GROUP_과 같음.
+  예: `my/1.2.3.4=host`, `lan/gw/10.0.0.1=x`, `my/*`.
+  list/delete는 `_GROUP_/` 아래도 검색.
+
+명시적 *-d* / *-l*에서는 맨손 _ADDR_, _NAME_, `_ADDR_=_NAMES_` 필터도 허용.
+셸 글롭은 따옴표로: `edhosts -l 'my/*'`.
+
+갱신·삭제·목록에서 주소/이름에 `*`와 `?` 사용 가능
+(주소 쪽이 와일드카드면 upsert도 가능). 리터럴 *-a*는 주소 와일드카드 불가.
+
+== Environment
+
+*EDHOSTS_DIR*::
+  hosts.d 덮어쓰기(기본 */etc/hosts.d*. 소스에 *example/*와 *hosts.local*이 있으면
+  패키지 루트).
+
+== Files
+
+*/etc/hosts.d*::
+  조각 트리(*hostsdir*(5) 참고).
+
+*/etc/hosts.d/a.out*::
+  *make*가 만든 합쳐진 hosts 파일.
+
+*/usr/share/bash-completion/completions/edhosts*::
+  Bash 완성 스크립트.
+
+== Examples
+
+대화형 편집::
+  `edhosts`
+  `edhosts -e`
+
+Upsert / 그룹::
+  `edhosts 10.0.0.5=app,app.local`
+  `edhosts -a lan/gw/10.0.0.5=app`
+  `edhosts -u '192.168.16.*=gw-new'`
+  `edhosts -l 'my/*'`
+
+삭제::
+  `edhosts -addrs 10.0.0.5,1.2.*.4`
+  `edhosts -names oldname -f`
+
+== Author
+
+작성: {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+License AGPL-3.0-or-later.
+
+== See also
+
+*hostsdir*(5), *hostname*(7), *make*(1)

@@ -4,9 +4,8 @@ v{project-version}, {project-year}
 :nofooter:
 :doctype: manpage
 :manmanual: File Formats
-:mansource: hostsdir
+:mansource: hostsdir {project-version}
 :man-linkstyle: pass:[blue R < >]
-:revdate: 2026-12-08
 
 == Name
 
@@ -48,6 +47,15 @@ Language modes ship for Vim, Emacs, GtkSourceView/Pluma, and VS Code/Cursor
 edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
+
+== Author
+
+Written by {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+License AGPL-3.0-or-later.
 
 == See also
 
