@@ -1,0 +1,140 @@
+= edhosts(1)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: User Commands
+:mansource: hostsdir
+:man-linkstyle: pass:[blue R < >]
+:revdate: 2026-12-08
+
+== Name
+
+edhosts - edit hosts.d fragments and rebuild the combined hosts file
+
+== Synopsis
+
+*edhosts* [_OPTIONS_] [--] [_ENTRIES_...]
+
+== Description
+
+*edhosts* manages fragmented hosts mappings under */etc/hosts.d* (see *hostsdir*(5)).
+With no arguments it opens a shell in that directory and rebuilds *a.out* after you
+exit. With *-e* / *--editor* it opens a GUI editor (*kate*, else *code*) and
+rebuilds when the editor closes.
+
+Mutating modes (*-a*, *-u*, *-d*, or inferred entry forms) change fragment files
+and then rebuild. *-l* lists matches without rebuilding.
+*-b* / *--build* builds *a.out* without editing.
+
+Implemented in Python 3 (`edhosts` package under the install bindir).
+
+== Options
+
+*-e*, *--editor*::
+  Open an editor on the hosts.d tree; rebuild after close.
+
+*-a*, *--add*::
+  Add only. Append to the group file; skip if the address already exists anywhere.
+
+*-u*, *--update*::
+  Update only. Replace names on matching addresses and move those lines into the
+  target group file. Never adds a new address.
+
+*-d*, *--delete*::
+  Delete whole lines by address, or strip matching hostnames from lines.
+
+*-l*, *--list*::
+  List matching mappings as `file:line:` followed by the line.
+  With no _ENTRIES_, list everything (optionally scoped by *-g*).
+
+*-b*, *--build* [_SRCDIR_]::
+  Build `_SRCDIR_/a.out` from `hosts.local` (if present) and
+  `**/*.{h,com,net,org,cn}`. Default _SRCDIR_ is the resolved hosts directory.
+
+*-g*, *--group*=_NAME_::
+  Target group file `_NAME_.H` under hosts.d (directories allowed).
+  Default: `by-date/YYYYmmdd.H`.
+
+*-i*, *--interactive*::
+  Confirm before delete (default when stdin is a tty).
+
+*-f*, *--force*::
+  Never confirm deletion.
+
+*-q*, *--quiet*::
+  Less log output (repeatable).
+
+*-v*, *--verbose*::
+  More log output (repeatable).
+
+*-h*, *--help*::
+  Show help and exit.
+
+*--version*::
+  Show version and exit.
+
+== Entries
+
+Entry forms (mode inferred when *-a* / *-u* / *-d* / *-l* are omitted):
+
+*_ADDR_=_NAMES_*::
+  Add or update (upsert), e.g. `1.2.3.4=foo,bar.cat`.
+
+*-addrs* _LIST_::
+  Delete by addresses (comma-separated; wildcards allowed).
+
+*-names* _LIST_::
+  Delete by names (comma-separated; wildcards allowed).
+
+*/_PATTERN_*::
+  List lines whose address *or* hostname matches _PATTERN_.
+
+*_GROUP_/_ENTRY_*::
+  Same as *-g* _GROUP_ for that entry.
+  Examples: `my/1.2.3.4=host`, `lan/gw/10.0.0.1=x`, `my/*`.
+  For list/delete, also searches files under `_GROUP_/`.
+
+With explicit *-d* / *-l*, bare _ADDR_, _NAME_, or `_ADDR_=_NAMES_` filters are accepted.
+Quote shell globs: `edhosts -l 'my/*'`.
+
+Wildcards `*` and `?` are allowed in address/name for update, delete, and list
+(and for upsert when the address side is a wildcard). Literal *-a* does not allow
+wildcards in the address.
+
+== Environment
+
+*EDHOSTS_DIR*::
+  Override the hosts.d directory (default */etc/hosts.d*, or the source tree
+  when running `…/hosts.d/bin/edhosts`).
+
+== Files
+
+*/etc/hosts.d*::
+  Fragment tree (see *hostsdir*(5)).
+
+*/etc/hosts.d/a.out*::
+  Combined hosts file produced by *make*.
+
+*/usr/share/bash-completion/completions/edhosts*::
+  Bash completion script.
+
+== Examples
+
+Interactive edit::
+  `edhosts`
+  `edhosts -e`
+
+Upsert / group::
+  `edhosts 10.0.0.5=app,app.local`
+  `edhosts -a lan/gw/10.0.0.5=app`
+  `edhosts -u '192.168.16.*=gw-new'`
+  `edhosts -l 'my/*'`
+
+Delete::
+  `edhosts -addrs 10.0.0.5,1.2.*.4`
+  `edhosts -names oldname -f`
+
+== See also
+
+*hostsdir*(5), *hostname*(7), *make*(1)

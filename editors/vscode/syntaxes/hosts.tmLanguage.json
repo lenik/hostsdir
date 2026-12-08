@@ -1,0 +1,29 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Hosts",
+  "scopeName": "source.hosts",
+  "patterns": [
+    { "include": "#comment" },
+    { "include": "#ipv4" },
+    { "include": "#ipv6" },
+    { "include": "#hostname" }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.hosts",
+      "match": "#.*$"
+    },
+    "ipv4": {
+      "name": "constant.numeric.ip.ipv4.hosts",
+      "match": "\\b(?:(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\.){3}(?:25[0-5]|2[0-4]\\d|1?\\d?\\d)\\b"
+    },
+    "ipv6": {
+      "name": "constant.numeric.ip.ipv6.hosts",
+      "match": "\\b(?:[0-9A-Fa-f]{0,4}:){2,7}[0-9A-Fa-f:.]*\\b"
+    },
+    "hostname": {
+      "name": "entity.name.hostname.hosts",
+      "match": "\\b[A-Za-z0-9](?:[A-Za-z0-9_-]*[A-Za-z0-9])?(?:\\.[A-Za-z0-9](?:[A-Za-z0-9_-]*[A-Za-z0-9])?)*\\b"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<language id="hosts" _name="Hosts" version="2.0" _section="Other">
+  <metadata>
+    <property name="mimetypes">text/x-hosts;text/plain</property>
+    <property name="globs">*.H;*.hosts;hosts.local</property>
+    <property name="line-comment-start">#</property>
+  </metadata>
+  <styles>
+    <style id="comment" _name="Comment" map-to="def:comment"/>
+    <style id="address" _name="Address" map-to="def:constant"/>
+    <style id="hostname" _name="Hostname" map-to="def:identifier"/>
+  </styles>
+  <definitions>
+    <context id="hosts" class="no-spell-check">
+      <include>
+        <context id="comment" style-ref="comment" end-at-line-end="true">
+          <start>#</start>
+        </context>
+        <context id="ipv4" style-ref="address">
+          <match>\b([0-9]{1,3}\.){3}[0-9]{1,3}\b</match>
+        </context>
+        <context id="ipv6" style-ref="address">
+          <match>\b([0-9a-fA-F]{0,4}:){2,7}[0-9a-fA-F:.]*\b</match>
+        </context>
+        <context id="name" style-ref="hostname">
+          <match>\b[A-Za-z0-9]([-A-Za-z0-9]*[A-Za-z0-9])?(\.[A-Za-z0-9]([-A-Za-z0-9]*[A-Za-z0-9])?)*\b</match>
+        </context>
+      </include>
+    </context>
+  </definitions>
+</language>

@@ -1,0 +1,54 @@
+= hostsdir(5)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: File Formats
+:mansource: hostsdir
+:man-linkstyle: pass:[blue R < >]
+:revdate: 2026-12-08
+
+== Name
+
+hostsdir - fragmented hosts(5) sources compiled into one file
+
+== Description
+
+The *hostsdir* project manages many small hosts mapping fragments under
+*/etc/hosts.d*. *edhosts*(1) concatenates them into a single *a.out*.
+A thin *Makefile* may call `edhosts -b .`.
+
+== Layout
+
+Fragment files match (recursively)::
+  pass:[**/*.{H,h,com,net,org,cn}]
+
+*hosts.local*::
+  Baseline / local mappings (concatenated first when present).
+
+*by-date/YYYYmmdd.H*::
+  Default group file for new entries created by *edhosts*(1).
+
+*_GROUP_.H*::
+  Named group file (may live in a subdirectory, e.g. `lan/gw.H`).
+
+Fragments should start with editor modelines:
+
+----
+# -*- mode: hosts -*-
+# vim: set filetype=hosts :
+----
+
+Language modes ship for Vim, Emacs, GtkSourceView/Pluma, and VS Code/Cursor
+(VSIX *hostsdir*).
+
+== Build
+
+----
+edhosts -b /etc/hosts.d
+make -C /etc/hosts.d
+----
+
+== See also
+
+*edhosts*(1), *hosts*(5), *hostname*(7)

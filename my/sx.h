@@ -1,8 +1,0 @@
-115.230.127.131 s1
-115.230.127.132 s2 hkserver hk1
-
-115.230.127.131 buster1 buster2 b1 b2
-
-115.230.127.131 openeuler1 oe
-115.230.127.131 openbsd1 ob
-

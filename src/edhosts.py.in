@@ -1,0 +1,24 @@
+#!/usr/bin/env python3
+# Copyright (C) 2026 Lenik <hostsdir@bodz.net>
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Meson substitutes @VERSION@. Package modules live under share/hostsdir/edhosts.
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+_HERE = Path(__file__).resolve().parent
+for _candidate in (
+    _HERE.parent / "share" / "hostsdir",  # /usr/share/hostsdir (installed)
+    _HERE.parent / "src",  # build/edhosts → ../src (ninja build tree)
+    _HERE / "src",  # rare: launcher next to src/
+):
+    if (_candidate / "edhosts").is_dir():
+        sys.path.insert(0, str(_candidate))
+        break
+
+from edhosts.cli import main  # noqa: E402
+
+if __name__ == "__main__":
+    raise SystemExit(main(sys.argv, version="@VERSION@"))

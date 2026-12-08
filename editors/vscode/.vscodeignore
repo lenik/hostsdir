@@ -1,0 +1,10 @@
+**/*.ts
+**/.git*
+**/node_modules/**
+**/*.map
+.gitignore
+.vscode/**
+*.vsix
+pnpm-lock.yaml
+node_modules/**
+*.vsix

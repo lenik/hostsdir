@@ -1,0 +1,46 @@
+# hostsdir
+
+Fragmented hosts(5) sources under `/etc/hosts.d`, managed with `edhosts(1)`.
+
+Package name: **hostsdir**. Shipped samples: **`etc/hosts.d/`** → `/etc/hosts.d`.
+
+Fragment extension is **`.H`** (also accepts legacy `.h`). Modelines:
+
+```
+# -*- mode: hosts -*-
+# vim: set filetype=hosts :
+```
+
+## Build / install
+
+```bash
+meson setup build -Dprefix=/usr
+ninja -C build
+DESTDIR=/tmp/stage meson install -C build
+```
+
+`edhosts` is a Python 3 CLI (`src/edhosts/` package + `src/edhosts.py.in` launcher).
+
+## Editor support
+
+| Editor | Path |
+|--------|------|
+| Vim | `editors/vim/` → `/usr/share/vim/vimfiles/` |
+| Emacs | `editors/emacs/hosts-mode.el` |
+| Pluma/Gedit | `editors/gtksourceview/hosts.lang` |
+| VS Code / Cursor | `editors/vscode/` (VSIX) |
+
+### Publish VSIX (VS Marketplace + Open VSX)
+
+```bash
+cd editors/vscode
+pnpm install
+pnpm run package          # → hostsdir-0.2.0.vsix
+# tokens: vsce login; ~/.identity/open-vsx.id for ovsx
+pnpm run publish:vsce
+pnpm run publish:ovsx
+```
+
+## License
+
+AGPL-3.0-or-later. See `LICENSE`.

@@ -1,0 +1,20 @@
+Source: hostsdir
+Section: utils
+Priority: optional
+Maintainer: Lenik <hostsdir@bodz.net>
+Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, asciidoctor
+Standards-Version: 4.6.0
+Homepage: https://github.com/lenik/hostsdir
+Rules-Requires-Root: no
+
+Package: hostsdir
+Architecture: all
+Depends:
+    python3,
+    make,
+    ${misc:Depends}
+Description: Fragmented hosts(5) sources with edhosts(1) manager
+ hostsdir keeps /etc/hosts mappings as small fragments under /etc/hosts.d,
+ compiled into a single a.out via make. The edhosts tool (Python 3) adds,
+ updates, deletes, and lists entries, with AsciiDoc man pages and bash
+ completion.
