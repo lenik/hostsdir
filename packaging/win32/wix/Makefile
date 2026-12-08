@@ -40,7 +40,8 @@ $(ARTIFACT): $(WXS)
 		echo "wix (wixl): need ../mingw/stage first" >&2; \
 		exit 1; \
 	fi; \
-	if command -v heat >/dev/null 2>&1; then \
+	# Prefer WiX heat when present; ignore OpenStack "heat" on PATH.
+	if command -v heat >/dev/null 2>&1 && heat dir -? >/dev/null 2>&1; then \
 		heat dir "$(STAGE)" -gg -sfrag -srd -cg AppFiles -dr INSTALLDIR \
 			-var var.StageDir -out "$(FILES)"; \
 	else \

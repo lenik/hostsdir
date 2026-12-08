@@ -128,7 +128,7 @@ install_subdir(
     'editors/vscode',
     install_dir: pkgdocdir / 'editors',
     exclude_directories: ['node_modules'],
-    exclude_files: ['pnpm-lock.yaml'],
+    exclude_files: ['.gitignore', '.vscodeignore', 'pnpm-lock.yaml'],
 )
 
 install_data(
