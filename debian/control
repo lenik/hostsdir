@@ -1,7 +1,7 @@
 Source: hostsdir
 Section: utils
 Priority: optional
-Maintainer: Lenik <hostsdir@bodz.net>
+Maintainer: Lenik (谢继雷) <hostsdir@bodz.net>
 Build-Depends: debhelper-compat (= 13), meson, ninja-build, python3, asciidoctor
 Standards-Version: 4.6.0
 Homepage: https://github.com/lenik/hostsdir

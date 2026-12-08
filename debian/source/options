@@ -1,0 +1,8 @@
+tar-ignore = .pnpm-store
+tar-ignore = .git
+tar-ignore = build
+tar-ignore = debian/build
+tar-ignore = debian/hostsdir
+tar-ignore = node_modules
+tar-ignore = *.vsix
+tar-ignore = .cache
