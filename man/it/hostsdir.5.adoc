@@ -1,0 +1,62 @@
+= hostsdir(5)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: Formati dei file
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+hostsdir - sorgenti hosts(5) frammentate compilate in un unico file
+
+== Description
+
+Il progetto *hostsdir* gestisce molti piccoli frammenti di mappature hosts sotto
+*/etc/hosts.d*. *edhosts*(1) li concatena in un unico file *a.out*.
+Un *Makefile* minimale può eseguire `edhosts -b .`.
+
+== Layout
+
+I file di frammento corrispondono ricorsivamente al modello seguente ::
+  pass:[**/*.{H,h,com,net,org,cn}]
+
+*hosts.local*::
+  Mappature di base o locali (concatenate per prime, se presenti).
+
+*by-date/YYYYmmdd.H*::
+  File di gruppo predefinito per le nuove voci create da *edhosts*(1).
+
+*_GROUP_.H*::
+  File di gruppo con nome (può trovarsi in una sottodirectory, ad esempio `lan/gw.H`).
+
+I frammenti dovrebbero iniziare con le indicazioni di modalità degli editor:
+
+----
+# -*- mode: hosts -*-
+# vim: set filetype=hosts :
+----
+
+Sono incluse modalità di linguaggio per Vim, Emacs, GtkSourceView/Pluma e VS Code/Cursor
+(VSIX *hostsdir*).
+
+== Build
+
+----
+edhosts -b /etc/hosts.d
+make -C /etc/hosts.d
+----
+
+== Author
+
+Scritto da {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+Licenza AGPL-3.0-o-successiva.
+
+== See also
+
+*edhosts*(1), *hosts*(5), *hostname*(7)

@@ -1,3 +1,12 @@
+hostsdir (0.5.0) unstable; urgency=medium
+
+  * Add gettext i18n for Tier I (L1) locales with po/ and meson
+    i18n.gettext.
+  * Translate edhosts CLI messages; ship hostsdir(5) man locales for L1.
+  * Package locale .mo catalogs; broaden RPM mandir coverage for lint.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 08 Dec 2026 14:48:31 +0800
+
 hostsdir (0.4.0) unstable; urgency=medium
 
   * Ship samples from example/ into /etc/hosts.d; drop duplicated

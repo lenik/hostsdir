@@ -1,0 +1,62 @@
+= hostsdir(5)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: Formatos de archivo
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+hostsdir - fuentes hosts(5) fragmentadas compiladas en un solo archivo
+
+== Description
+
+El proyecto *hostsdir* administra muchos fragmentos pequeños de asignaciones hosts
+bajo */etc/hosts.d*. *edhosts*(1) los concatena en un solo archivo *a.out*.
+Un *Makefile* sencillo puede ejecutar `edhosts -b .`.
+
+== Layout
+
+Los archivos de fragmentos coinciden recursivamente con el patrón siguiente ::
+  pass:[**/*.{H,h,com,net,org,cn}]
+
+*hosts.local*::
+  Asignaciones base o locales (se concatenan primero cuando existen).
+
+*by-date/YYYYmmdd.H*::
+  Archivo de grupo predeterminado para entradas nuevas creadas por *edhosts*(1).
+
+*_GROUP_.H*::
+  Archivo de grupo con nombre (puede estar en un subdirectorio, por ejemplo `lan/gw.H`).
+
+Los fragmentos deben comenzar con líneas de modo para el editor:
+
+----
+# -*- mode: hosts -*-
+# vim: set filetype=hosts :
+----
+
+Se incluyen modos de lenguaje para Vim, Emacs, GtkSourceView/Pluma y VS Code/Cursor
+(VSIX *hostsdir*).
+
+== Build
+
+----
+edhosts -b /etc/hosts.d
+make -C /etc/hosts.d
+----
+
+== Author
+
+Escrito por {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+Licencia AGPL-3.0-o-posterior.
+
+== See also
+
+*edhosts*(1), *hosts*(5), *hostname*(7)

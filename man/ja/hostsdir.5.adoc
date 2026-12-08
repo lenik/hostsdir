@@ -1,0 +1,62 @@
+= hostsdir(5)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: ファイル形式
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+hostsdir - 分割された hosts(5) ソースを一つのファイルにコンパイルする
+
+== Description
+
+*hostsdir* プロジェクトは */etc/hosts.d* 配下の多数の小さな hosts
+マッピング断片を管理します。*edhosts*(1) はそれらを一つの *a.out*
+ファイルに連結します。簡単な *Makefile* から `edhosts -b .` を呼び出せます。
+
+== Layout
+
+断片ファイルは次のパターンに再帰的に一致します ::
+  pass:[**/*.{H,h,com,net,org,cn}]
+
+*hosts.local*::
+  基本またはローカルのマッピング（存在する場合は最初に連結）。
+
+*by-date/YYYYmmdd.H*::
+  *edhosts*(1) が作成する新規エントリ用の既定グループファイル。
+
+*_GROUP_.H*::
+  名前付きグループファイル（`lan/gw.H` など、サブディレクトリにも配置可能）。
+
+断片はエディタのモード行で始めることを推奨します:
+
+----
+# -*- mode: hosts -*-
+# vim: set filetype=hosts :
+----
+
+Vim、Emacs、GtkSourceView/Pluma、VS Code/Cursor 用の言語モードが
+同梱されています（VSIX *hostsdir*）。
+
+== Build
+
+----
+edhosts -b /etc/hosts.d
+make -C /etc/hosts.d
+----
+
+== Author
+
+{project-author} <{project-email}> が作成。
+
+== Copyright
+
+著作権 \(C) {project-year}。
+ライセンス AGPL-3.0-or-later。
+
+== See also
+
+*edhosts*(1), *hosts*(5), *hostname*(7)

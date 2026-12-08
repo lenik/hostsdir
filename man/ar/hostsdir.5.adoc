@@ -1,0 +1,62 @@
+= hostsdir(5)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: تنسيقات الملفات
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+hostsdir - تجميع مصادر hosts(5) المجزأة في ملف واحد
+
+== Description
+
+يدير مشروع *hostsdir* العديد من أجزاء تعيينات hosts الصغيرة تحت */etc/hosts.d*.
+يدمجها *edhosts*(1) بالتتابع في ملف *a.out* واحد.
+يمكن لملف *Makefile* بسيط استدعاء `edhosts -b .`.
+
+== Layout
+
+تطابق ملفات الأجزاء النمط التالي بشكل متكرر ::
+  pass:[**/*.{H,h,com,net,org,cn}]
+
+*hosts.local*::
+  التعيينات الأساسية أو المحلية (تُدمج أولاً عند وجودها).
+
+*by-date/YYYYmmdd.H*::
+  ملف المجموعة الافتراضي للإدخالات الجديدة التي ينشئها *edhosts*(1).
+
+*_GROUP_.H*::
+  ملف مجموعة مسمى (قد يوجد في مجلد فرعي، مثل `lan/gw.H`).
+
+ينبغي أن تبدأ الأجزاء بأسطر وضع المحرر:
+
+----
+# -*- mode: hosts -*-
+# vim: set filetype=hosts :
+----
+
+تتوفر أوضاع لغة لـ Vim وEmacs وGtkSourceView/Pluma وVS Code/Cursor
+(امتداد VSIX المسمى *hostsdir*).
+
+== Build
+
+----
+edhosts -b /etc/hosts.d
+make -C /etc/hosts.d
+----
+
+== Author
+
+كتبه {project-author} <{project-email}>.
+
+== Copyright
+
+حقوق النشر \(C) {project-year}.
+الترخيص AGPL-3.0-or-later.
+
+== See also
+
+*edhosts*(1), *hosts*(5), *hostname*(7)

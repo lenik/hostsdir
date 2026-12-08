@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 from .build import rebuild
+from .i18n import _
 from .logutil import die, log1, log2, warn
 from .match import MatchPats, addr_exists, list_in_scope, pats_from_parsed
 from .parse import format_names, parse_entry, split_group_entry, tokenize_hosts_line
@@ -28,7 +29,7 @@ def do_list(hostsdir: Path, entries: list[str], cli_group: str) -> None:
         if slash:
             body = e[1:]
             if not body:
-                die("empty /PATTERN")
+                die(_("empty /PATTERN"))
             eg = effective_group(cli_group)
             pats = MatchPats(addr_pats=[body], name_pats=[body], list_or=True)
         else:
@@ -42,7 +43,7 @@ def do_list(hostsdir: Path, entries: list[str], cli_group: str) -> None:
 
 def do_add(hostsdir: Path, entries: list[str], cli_group: str) -> None:
     if not entries:
-        die("no ENTRIES to add")
+        die(_("no ENTRIES to add"))
     added = 0
     for e in entries:
         split = split_group_entry(e)
@@ -52,21 +53,21 @@ def do_add(hostsdir: Path, entries: list[str], cli_group: str) -> None:
         grel = group_file_rel(hostsdir, cli_group, split.group)
         parsed = parse_entry(split.body)
         if not parsed.has_eq:
-            die(f"add requires ADDR=NAMES: {e}")
+            die(_("add requires ADDR=NAMES: {entry}").format(entry=e))
         if any(c in parsed.addr for c in "*?"):
-            die(f"wildcards not allowed for add: {e}")
+            die(_("wildcards not allowed for add: {entry}").format(entry=e))
         if not parsed.names:
-            die(f"no names in entry: {e}")
+            die(_("no names in entry: {entry}").format(entry=e))
         if addr_exists(hostsdir, parsed.addr):
-            warn(f"skip existing address {parsed.addr} (add-only)")
+            warn(_("skip existing address {addr} (add-only)").format(addr=parsed.addr))
             continue
         line = format_names(parsed.addr, parsed.names)
         with gf.open("a", encoding="utf-8") as fh:
             fh.write(line + "\n")
-        log1(f"added: {grel}: {line}")
+        log1(_("added: {file}: {line}").format(file=grel, line=line))
         added += 1
     if not added:
-        die("nothing added")
+        die(_("nothing added"))
     rebuild(hostsdir)
 
 
@@ -130,41 +131,43 @@ def apply_update_names(
                 keep.append(line)
         if removed:
             _atomic_rewrite(path, keep)
-            log1(f"removed from: {rel} ({removed} line(s))")
+            log1(
+                _("removed from: {file} ({n} line(s))").format(file=rel, n=removed)
+            )
 
     if addr_order:
         with gf.open("a", encoding="utf-8") as fh:
             for a in addr_order:
                 fh.write(updated_by_addr[a] + "\n")
-                log1(f"group {grel}: {updated_by_addr[a]}")
+                log1(_("group {file}: {line}").format(file=grel, line=updated_by_addr[a]))
     return len(addr_order)
 
 
 def do_update(hostsdir: Path, entries: list[str], cli_group: str) -> None:
     if not entries:
-        die("no ENTRIES to update")
+        die(_("no ENTRIES to update"))
     total = 0
     for e in entries:
         split = split_group_entry(e)
         eg = effective_group(cli_group, split.group)
         parsed = parse_entry(split.body)
         if not parsed.has_eq:
-            die(f"update requires ADDR=NAMES: {e}")
+            die(_("update requires ADDR=NAMES: {entry}").format(entry=e))
         if not parsed.names:
-            die(f"no names in entry: {e}")
+            die(_("no names in entry: {entry}").format(entry=e))
         hit = apply_update_names(hostsdir, eg, [parsed.addr], parsed.names)
         if hit == 0:
-            warn(f"no match to update: {e}")
+            warn(_("no match to update: {entry}").format(entry=e))
         else:
             total += hit
     if not total:
-        die("nothing updated")
+        die(_("nothing updated"))
     rebuild(hostsdir)
 
 
 def do_upsert(hostsdir: Path, entries: list[str], cli_group: str) -> None:
     if not entries:
-        die("no ENTRIES")
+        die(_("no ENTRIES"))
     changed = False
     for e in entries:
         split = split_group_entry(e)
@@ -174,25 +177,25 @@ def do_upsert(hostsdir: Path, entries: list[str], cli_group: str) -> None:
         grel = group_file_rel(hostsdir, "", eg)
         parsed = parse_entry(split.body)
         if not parsed.has_eq:
-            die(f"expected ADDR=NAMES: {e}")
+            die(_("expected ADDR=NAMES: {entry}").format(entry=e))
         if not parsed.names:
-            die(f"no names in entry: {e}")
+            die(_("no names in entry: {entry}").format(entry=e))
 
         wild = any(c in parsed.addr for c in "*?")
         if wild or addr_exists(hostsdir, parsed.addr):
             hit = apply_update_names(hostsdir, eg, [parsed.addr], parsed.names)
             if hit == 0:
-                warn(f"no match to update: {e}")
+                warn(_("no match to update: {entry}").format(entry=e))
             else:
                 changed = True
         else:
             line = format_names(parsed.addr, parsed.names)
             with gf.open("a", encoding="utf-8") as fh:
                 fh.write(line + "\n")
-            log1(f"added: {grel}: {line}")
+            log1(_("added: {file}: {line}").format(file=grel, line=line))
             changed = True
     if not changed:
-        die("nothing changed")
+        die(_("nothing changed"))
     rebuild(hostsdir)
 
 
@@ -230,7 +233,7 @@ def do_delete(
     interactive_set: bool | None,
 ) -> None:
     if not entries:
-        die("no ENTRIES to delete")
+        die(_("no ENTRIES to delete"))
 
     plan: list[DelPlan] = []
     planned: set[str] = set()
@@ -272,21 +275,32 @@ def do_delete(
                     plan.append(DelPlan(rel, lineno, "drop", line))
 
     if not plan:
-        die("no matching entries to delete")
+        die(_("no matching entries to delete"))
 
     for item in plan:
         if item.kind == "drop":
-            log1(f"delete {item.file}:{item.lineno}: {item.detail}")
+            log1(
+                _("delete {file}:{line}: {detail}").format(
+                    file=item.file, line=item.lineno, detail=item.detail
+                )
+            )
         else:
-            log1(f"strip  {item.file}:{item.lineno}: -> {item.detail}")
+            log1(
+                _("strip {file}:{line}: -> {detail}").format(
+                    file=item.file, line=item.lineno, detail=item.detail
+                )
+            )
 
-    noun = "entry" if len(plan) == 1 else "entries"
+    if len(plan) == 1:
+        prompt = _("Delete/strip {n} matching entry?").format(n=len(plan))
+    else:
+        prompt = _("Delete/strip {n} matching entries?").format(n=len(plan))
     if not confirm_delete(
-        f"Delete/strip {len(plan)} matching {noun}?",
+        prompt,
         force=force,
         interactive_set=interactive_set,
     ):
-        die("aborted")
+        die(_("aborted"))
 
     by_file: dict[str, list[DelPlan]] = {}
     for item in plan:

@@ -21,6 +21,7 @@ BuildRequires:  meson
 BuildRequires:  ninja-build
 BuildRequires:  asciidoctor
 BuildRequires:  python3
+BuildRequires:  gettext
 
 Requires:       python3
 Requires:       make
@@ -55,12 +56,15 @@ meson install -C build --destdir=%{buildroot}
 %{_mandir}/man1/edhosts.1*
 %{_mandir}/man5/hostsdir.5*
 %{_mandir}/*/man1/edhosts.1*
+%{_mandir}/*/man5/hostsdir.5*
+%{_mandir}/*
 %config(noreplace) %{_sysconfdir}/hosts.d/
 %{_datadir}/vim/*
 %{_datadir}/emacs/*
 %{_datadir}/gtksourceview-3.0/*
 %{_datadir}/gtksourceview-4/*
 %{_datadir}/gtksourceview-5/*
+%{_datadir}/locale/*/LC_MESSAGES/hostsdir.mo
 %{_datadir}/doc/%{name}/
 
 %changelog

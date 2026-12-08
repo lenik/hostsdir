@@ -1,0 +1,5 @@
+src/edhosts/cli.py
+src/edhosts/ops.py
+src/edhosts/build.py
+src/edhosts/editor.py
+src/edhosts/i18n.py

@@ -1,0 +1,348 @@
+# Chinese translations for hostsdir package
+# Copyright (C) 2026 THE hostsdir'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the hostsdir package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hostsdir 0.5.0\n"
+"Report-Msgid-Bugs-To: hostsdir@bodz.net\n"
+"POT-Creation-Date: 2026-12-08 14:50+0800\n"
+"PO-Revision-Date: 2026-12-08 14:50+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: zh_CN\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/edhosts/cli.py:27
+msgid "Usage: edhosts [OPTIONS] [--] [ENTRIES...]\n"
+msgstr "用法：edhosts [选项] [--] [条目...]\n"
+
+#: src/edhosts/cli.py:28
+msgid "Edit hosts.d fragments and rebuild"
+msgstr "编辑 hosts.d 片段并重建"
+
+#: src/edhosts/cli.py:30
+msgid "  -e, --editor          Open editor (kate, then code) and rebuild after close\n"
+msgstr "  -e, --editor          打开编辑器（kate，其次 code），关闭后重建\n"
+
+#: src/edhosts/cli.py:32
+msgid "  -a, --add             Add only, no update\n"
+msgstr "  -a, --add             仅添加，不更新\n"
+
+#: src/edhosts/cli.py:33
+msgid "  -u, --update          Update only, no add/delete\n"
+msgstr "  -u, --update          仅更新，不添加/删除\n"
+
+#: src/edhosts/cli.py:34
+msgid "  -d, --delete          Remove entries by addr/name\n"
+msgstr "  -d, --delete          按地址/名称删除条目\n"
+
+#: src/edhosts/cli.py:35
+msgid "  -l, --list            List entries matching addr/name\n"
+msgstr "  -l, --list            列出匹配地址/名称的条目\n"
+
+#: src/edhosts/cli.py:36
+msgid "  -b, --build           Build a.out from SRCDIR (default: hosts dir)\n"
+msgstr "  -b, --build           从 SRCDIR 构建 a.out（默认：hosts 目录）\n"
+
+#: src/edhosts/cli.py:38
+msgid "  -g, --group=NAME      Target group file NAME.H (default by-date/YYYYmmdd.H)\n"
+msgstr "  -g, --group=NAME      目标分组文件 NAME.H（默认 by-date/YYYYmmdd.H）\n"
+
+#: src/edhosts/cli.py:41
+msgid "  -i, --interactive     Confirm deletion (default for interactive tty)\n"
+msgstr "  -i, --interactive     确认删除（交互式 tty 的默认行为）\n"
+
+#: src/edhosts/cli.py:43
+msgid "  -f, --force           Never confirm deletion\n"
+msgstr "  -f, --force           删除时从不确认\n"
+
+#: src/edhosts/cli.py:44
+msgid "  -q, --quiet\n"
+msgstr "  -q, --quiet\n"
+
+#: src/edhosts/cli.py:45
+msgid "  -v, --verbose\n"
+msgstr "  -v, --verbose\n"
+
+#: src/edhosts/cli.py:46
+msgid "  -h, --help\n"
+msgstr "  -h, --help\n"
+
+#: src/edhosts/cli.py:47
+msgid "      --version\n"
+msgstr "      --version\n"
+
+#: src/edhosts/cli.py:50
+msgid ""
+"\n"
+"Entries (mode inferred when -a/-u/-d/-l omitted):\n"
+"  ADDR=NAMES    Add or update, e.g. 1.2.3.4=foo,bar.cat\n"
+"  -addrs LIST   Delete by addresses (comma-separated, wildcards ok)\n"
+"  -names LIST   Delete by names (comma-separated, wildcards ok)\n"
+"  /PATTERN      List mappings matching PATTERN on addr or name\n"
+"\n"
+"Group prefix (optional on any entry):\n"
+"  GROUP/ENTRY   e.g. my/1.2.3.4=host  or  my/*  or  lan/gw/10.0.0.1=x\n"
+"                Selects group file GROUP.H (same as -g GROUP).\n"
+"                For list/delete, also searches files under GROUP/ .\n"
+"\n"
+"With explicit -d/-l, ADDR / NAME / ADDR=NAMES filters are also accepted.\n"
+"\n"
+"Modes:\n"
+"  (no args)     Open a shell in hosts.d; rebuild after exit\n"
+"  -e            Open a GUI editor on hosts.d; rebuild after close\n"
+"  -a            Add only — append to group file (skip if ADDR exists)\n"
+"  -u            Update only — replace NAMES; move matches into group file\n"
+"  -d            Delete by ADDR and/or NAME\n"
+"  -l            List matching mappings (all if no ENTRIES)\n"
+"  -b            Build a.out [SRCDIR] (hosts.local + **/*.{H,h,com,net,org,cn})\n"
+"\n"
+"Group file (-g/--group NAME, or GROUP/ on an entry):\n"
+"  Writes to NAME.H under hosts.d (NAME may include directories).\n"
+"  Default group is by-date/YYYYmmdd.H.\n"
+"  Update/upsert moves existing matching lines into the group file.\n"
+"\n"
+"Wildcards (*, ?) are allowed in ADDR/NAME for -u/-d/-l and inferred forms.\n"
+msgstr ""
+"\n"
+"条目（省略 -a/-u/-d/-l 时推断模式）：\n"
+"  ADDR=NAMES    添加或更新，例如 1.2.3.4=foo,bar.cat\n"
+"  -addrs LIST   按地址删除（逗号分隔，允许通配符）\n"
+"  -names LIST   按名称删除（逗号分隔，允许通配符）\n"
+"  /PATTERN      列出地址或名称匹配 PATTERN 的映射\n"
+"\n"
+"分组前缀（任意条目均可选）：\n"
+"  GROUP/ENTRY   例如 my/1.2.3.4=host、my/* 或 lan/gw/10.0.0.1=x\n"
+"                选择分组文件 GROUP.H（等同于 -g GROUP）。\n"
+"                列出/删除时还搜索 GROUP/ 下的文件。\n"
+"\n"
+"显式使用 -d/-l 时也接受 ADDR / NAME / ADDR=NAMES 过滤器。\n"
+"\n"
+"模式：\n"
+"  （无参数）    在 hosts.d 中打开 shell；退出后重建\n"
+"  -e            在 hosts.d 上打开图形编辑器；关闭后重建\n"
+"  -a            仅添加 — 追加到分组文件（ADDR 已存在则跳过）\n"
+"  -u            仅更新 — 替换 NAMES；将匹配项移入分组文件\n"
+"  -d            按 ADDR 和/或 NAME 删除\n"
+"  -l            列出匹配映射（无 ENTRIES 时列出全部）\n"
+"  -b            构建 a.out [SRCDIR]（hosts.local + **/*.{H,h,com,net,org,cn}）\n"
+"\n"
+"分组文件（-g/--group NAME，或条目上的 GROUP/）：\n"
+"  写入 hosts.d 下的 NAME.H（NAME 可包含目录）。\n"
+"  默认分组为 by-date/YYYYmmdd.H。\n"
+"  更新/upsert 会将现有匹配行移入分组文件。\n"
+"\n"
+"-u/-d/-l 和推断形式允许在 ADDR/NAME 中使用通配符（*、?）。\n"
+
+#: src/edhosts/cli.py:81
+#, python-brace-format
+msgid ""
+"\n"
+"Report bugs to: <{email}>\n"
+msgstr ""
+"\n"
+"请将错误报告至：<{email}>\n"
+
+#: src/edhosts/cli.py:86
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "版权所有 (C) {year} {author}\n"
+
+#: src/edhosts/cli.py:88
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "许可证 AGPL-3.0-or-later：<https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/edhosts/cli.py:91
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "这是自由软件：您可以自由修改并重新发布。\n"
+
+#: src/edhosts/cli.py:93
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "在法律允许的范围内，本软件不提供任何担保。\n"
+
+#: src/edhosts/cli.py:110
+#, python-brace-format
+msgid "cannot infer mode from '{entry}' (use ADDR=NAMES, GROUP/..., -addrs, -names, or /PATTERN)"
+msgstr "无法从“{entry}”推断模式（请使用 ADDR=NAMES、GROUP/...、-addrs、-names 或 /PATTERN）"
+
+#: src/edhosts/cli.py:118
+msgid "mixed entry forms; use one of ADDR=NAMES, GROUP/..., -addrs/-names, or /PATTERN"
+msgstr "条目形式混用；请使用 ADDR=NAMES、GROUP/...、-addrs/-names 或 /PATTERN"
+
+#: src/edhosts/cli.py:135
+msgid "-addrs needs a value"
+msgstr "-addrs 需要一个值"
+
+#: src/edhosts/cli.py:146
+msgid "-names needs a value"
+msgstr "-names 需要一个值"
+
+#: src/edhosts/cli.py:191
+#, python-brace-format
+msgid "{opt} needs a value"
+msgstr "{opt} 需要一个值"
+
+#: src/edhosts/cli.py:208
+#, python-brace-format
+msgid "invalid option: {opt}"
+msgstr "无效选项：{opt}"
+
+#: src/edhosts/cli.py:229
+#, python-brace-format
+msgid "-addrs/-names cannot be combined with -{mode}"
+msgstr "-addrs/-names 不能与 -{mode} 组合使用"
+
+#: src/edhosts/cli.py:245
+msgid "ENTRIES not used with --editor"
+msgstr "--editor 不使用 ENTRIES"
+
+#: src/edhosts/cli.py:266
+msgid "usage: edhosts -b/--build [SRCDIR]"
+msgstr "用法：edhosts -b/--build [SRCDIR]"
+
+#: src/edhosts/cli.py:270
+#, python-brace-format
+msgid "internal: unknown mode {mode}"
+msgstr "内部错误：未知模式 {mode}"
+
+#: src/edhosts/ops.py:32
+msgid "empty /PATTERN"
+msgstr "/PATTERN 为空"
+
+#: src/edhosts/ops.py:46
+msgid "no ENTRIES to add"
+msgstr "没有要添加的 ENTRIES"
+
+#: src/edhosts/ops.py:56
+#, python-brace-format
+msgid "add requires ADDR=NAMES: {entry}"
+msgstr "添加要求 ADDR=NAMES：{entry}"
+
+#: src/edhosts/ops.py:58
+#, python-brace-format
+msgid "wildcards not allowed for add: {entry}"
+msgstr "添加时不允许通配符：{entry}"
+
+#: src/edhosts/ops.py:60 src/edhosts/ops.py:157 src/edhosts/ops.py:182
+#, python-brace-format
+msgid "no names in entry: {entry}"
+msgstr "条目中没有名称：{entry}"
+
+#: src/edhosts/ops.py:62
+#, python-brace-format
+msgid "skip existing address {addr} (add-only)"
+msgstr "跳过已有地址 {addr}（仅添加）"
+
+#: src/edhosts/ops.py:67 src/edhosts/ops.py:195
+#, python-brace-format
+msgid "added: {file}: {line}"
+msgstr "已添加：{file}：{line}"
+
+#: src/edhosts/ops.py:70
+msgid "nothing added"
+msgstr "未添加任何内容"
+
+#: src/edhosts/ops.py:135
+#, python-brace-format
+msgid "removed from: {file} ({n} line(s))"
+msgstr "已从 {file} 删除（{n} 行）"
+
+#: src/edhosts/ops.py:142
+#, python-brace-format
+msgid "group {file}: {line}"
+msgstr "分组 {file}：{line}"
+
+#: src/edhosts/ops.py:148
+msgid "no ENTRIES to update"
+msgstr "没有要更新的 ENTRIES"
+
+#: src/edhosts/ops.py:155
+#, python-brace-format
+msgid "update requires ADDR=NAMES: {entry}"
+msgstr "更新要求 ADDR=NAMES：{entry}"
+
+#: src/edhosts/ops.py:160 src/edhosts/ops.py:188
+#, python-brace-format
+msgid "no match to update: {entry}"
+msgstr "没有要更新的匹配项：{entry}"
+
+#: src/edhosts/ops.py:164
+msgid "nothing updated"
+msgstr "未更新任何内容"
+
+#: src/edhosts/ops.py:170
+msgid "no ENTRIES"
+msgstr "没有 ENTRIES"
+
+#: src/edhosts/ops.py:180
+#, python-brace-format
+msgid "expected ADDR=NAMES: {entry}"
+msgstr "应为 ADDR=NAMES：{entry}"
+
+#: src/edhosts/ops.py:198
+msgid "nothing changed"
+msgstr "未更改任何内容"
+
+#: src/edhosts/ops.py:236
+msgid "no ENTRIES to delete"
+msgstr "没有要删除的 ENTRIES"
+
+#: src/edhosts/ops.py:278
+msgid "no matching entries to delete"
+msgstr "没有要删除的匹配条目"
+
+#: src/edhosts/ops.py:283
+#, python-brace-format
+msgid "delete {file}:{line}: {detail}"
+msgstr "删除 {file}:{line}：{detail}"
+
+#: src/edhosts/ops.py:289
+#, python-brace-format
+msgid "strip {file}:{line}: -> {detail}"
+msgstr "移除 {file}:{line}：-> {detail}"
+
+#: src/edhosts/ops.py:295
+#, python-brace-format
+msgid "Delete/strip {n} matching entry?"
+msgstr "删除/移除 {n} 个匹配条目？"
+
+#: src/edhosts/ops.py:297
+#, python-brace-format
+msgid "Delete/strip {n} matching entries?"
+msgstr "删除/移除 {n} 个匹配条目？"
+
+#: src/edhosts/ops.py:303
+msgid "aborted"
+msgstr "已中止"
+
+#: src/edhosts/build.py:19
+#, python-brace-format
+msgid "not a directory: {srcdir}"
+msgstr "不是目录：{srcdir}"
+
+#: src/edhosts/build.py:22
+#, python-brace-format
+msgid "compile {path} ..."
+msgstr "正在编译 {path}..."
+
+#: src/edhosts/build.py:61
+#, python-brace-format
+msgid "found {n} records."
+msgstr "找到 {n} 条记录。"
+
+#: src/edhosts/editor.py:20
+msgid "no editor found (tried: kate, code)"
+msgstr "未找到编辑器（已尝试：kate、code）"
+
+#: src/edhosts/editor.py:25
+#, python-brace-format
+msgid "opening {editor} on {path}"
+msgstr "正在使用 {editor} 打开 {path}"
+
+#: src/edhosts/editor.py:33
+msgid "please edit hosts files and Ctrl-D to apply."
+msgstr "请编辑 hosts 文件，然后按 Ctrl-D 应用。"

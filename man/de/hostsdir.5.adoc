@@ -1,0 +1,62 @@
+= hostsdir(5)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: Dateiformate
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+hostsdir - fragmentierte hosts(5)-Quellen zu einer Datei zusammenstellen
+
+== Description
+
+Das Projekt *hostsdir* verwaltet viele kleine Fragmente von hosts-Zuordnungen
+unter */etc/hosts.d*. *edhosts*(1) fügt sie zu einer einzigen Datei *a.out* zusammen.
+Ein schlankes *Makefile* kann `edhosts -b .` aufrufen.
+
+== Layout
+
+Fragmentdateien entsprechen rekursiv dem folgenden Muster ::
+  pass:[**/*.{H,h,com,net,org,cn}]
+
+*hosts.local*::
+  Grundlegende oder lokale Zuordnungen (werden, falls vorhanden, zuerst angefügt).
+
+*by-date/YYYYmmdd.H*::
+  Standardgruppendatei für neue, von *edhosts*(1) erstellte Einträge.
+
+*_GROUP_.H*::
+  Benannte Gruppendatei (kann in einem Unterverzeichnis liegen, z. B. `lan/gw.H`).
+
+Fragmente sollten mit Editor-Moduszeilen beginnen:
+
+----
+# -*- mode: hosts -*-
+# vim: set filetype=hosts :
+----
+
+Sprachmodi werden für Vim, Emacs, GtkSourceView/Pluma und VS Code/Cursor
+mitgeliefert (VSIX *hostsdir*).
+
+== Build
+
+----
+edhosts -b /etc/hosts.d
+make -C /etc/hosts.d
+----
+
+== Author
+
+Geschrieben von {project-author} <{project-email}>.
+
+== Copyright
+
+Copyright \(C) {project-year}.
+Lizenz AGPL-3.0-oder-neuer.
+
+== See also
+
+*edhosts*(1), *hosts*(5), *hostname*(7)

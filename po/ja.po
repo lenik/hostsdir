@@ -1,0 +1,349 @@
+# Japanese translations for hostsdir package.
+# Copyright (C) 2026 THE hostsdir'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the hostsdir package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hostsdir 0.5.0\n"
+"Report-Msgid-Bugs-To: hostsdir@bodz.net\n"
+"POT-Creation-Date: 2026-12-08 14:50+0800\n"
+"PO-Revision-Date: 2026-12-08 14:50+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ja\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/edhosts/cli.py:27
+msgid "Usage: edhosts [OPTIONS] [--] [ENTRIES...]\n"
+msgstr "使用法: edhosts [オプション] [--] [エントリ...]\n"
+
+#: src/edhosts/cli.py:28
+msgid "Edit hosts.d fragments and rebuild"
+msgstr "hosts.d 断片を編集して再構築"
+
+#: src/edhosts/cli.py:30
+msgid "  -e, --editor          Open editor (kate, then code) and rebuild after close\n"
+msgstr "  -e, --editor          エディタ (kate、次に code) を開き、終了後に再構築\n"
+
+#: src/edhosts/cli.py:32
+msgid "  -a, --add             Add only, no update\n"
+msgstr "  -a, --add             追加のみ、更新しない\n"
+
+#: src/edhosts/cli.py:33
+msgid "  -u, --update          Update only, no add/delete\n"
+msgstr "  -u, --update          更新のみ、追加/削除しない\n"
+
+#: src/edhosts/cli.py:34
+msgid "  -d, --delete          Remove entries by addr/name\n"
+msgstr "  -d, --delete          アドレス/名前でエントリを削除\n"
+
+#: src/edhosts/cli.py:35
+msgid "  -l, --list            List entries matching addr/name\n"
+msgstr "  -l, --list            アドレス/名前に一致するエントリを一覧\n"
+
+#: src/edhosts/cli.py:36
+msgid "  -b, --build           Build a.out from SRCDIR (default: hosts dir)\n"
+msgstr "  -b, --build           SRCDIR から a.out を構築 (既定: hosts ディレクトリ)\n"
+
+#: src/edhosts/cli.py:38
+msgid "  -g, --group=NAME      Target group file NAME.H (default by-date/YYYYmmdd.H)\n"
+msgstr "  -g, --group=NAME      対象グループファイル NAME.H (既定 by-date/YYYYmmdd.H)\n"
+
+#: src/edhosts/cli.py:41
+msgid "  -i, --interactive     Confirm deletion (default for interactive tty)\n"
+msgstr "  -i, --interactive     削除を確認 (対話型 tty では既定)\n"
+
+#: src/edhosts/cli.py:43
+msgid "  -f, --force           Never confirm deletion\n"
+msgstr "  -f, --force           削除を確認しない\n"
+
+#: src/edhosts/cli.py:44
+msgid "  -q, --quiet\n"
+msgstr "  -q, --quiet           静粛モード\n"
+
+#: src/edhosts/cli.py:45
+msgid "  -v, --verbose\n"
+msgstr "  -v, --verbose         詳細モード\n"
+
+#: src/edhosts/cli.py:46
+msgid "  -h, --help\n"
+msgstr "  -h, --help            ヘルプを表示\n"
+
+#: src/edhosts/cli.py:47
+msgid "      --version\n"
+msgstr "      --version         バージョンを表示\n"
+
+#: src/edhosts/cli.py:50
+msgid ""
+"\n"
+"Entries (mode inferred when -a/-u/-d/-l omitted):\n"
+"  ADDR=NAMES    Add or update, e.g. 1.2.3.4=foo,bar.cat\n"
+"  -addrs LIST   Delete by addresses (comma-separated, wildcards ok)\n"
+"  -names LIST   Delete by names (comma-separated, wildcards ok)\n"
+"  /PATTERN      List mappings matching PATTERN on addr or name\n"
+"\n"
+"Group prefix (optional on any entry):\n"
+"  GROUP/ENTRY   e.g. my/1.2.3.4=host  or  my/*  or  lan/gw/10.0.0.1=x\n"
+"                Selects group file GROUP.H (same as -g GROUP).\n"
+"                For list/delete, also searches files under GROUP/ .\n"
+"\n"
+"With explicit -d/-l, ADDR / NAME / ADDR=NAMES filters are also accepted.\n"
+"\n"
+"Modes:\n"
+"  (no args)     Open a shell in hosts.d; rebuild after exit\n"
+"  -e            Open a GUI editor on hosts.d; rebuild after close\n"
+"  -a            Add only — append to group file (skip if ADDR exists)\n"
+"  -u            Update only — replace NAMES; move matches into group file\n"
+"  -d            Delete by ADDR and/or NAME\n"
+"  -l            List matching mappings (all if no ENTRIES)\n"
+"  -b            Build a.out [SRCDIR] (hosts.local + **/*.{H,h,com,net,org,cn})\n"
+"\n"
+"Group file (-g/--group NAME, or GROUP/ on an entry):\n"
+"  Writes to NAME.H under hosts.d (NAME may include directories).\n"
+"  Default group is by-date/YYYYmmdd.H.\n"
+"  Update/upsert moves existing matching lines into the group file.\n"
+"\n"
+"Wildcards (*, ?) are allowed in ADDR/NAME for -u/-d/-l and inferred forms.\n"
+msgstr ""
+"\n"
+"エントリ (-a/-u/-d/-l 省略時はモード推定):\n"
+"  ADDR=NAMES    追加または更新。例: 1.2.3.4=foo,bar.cat\n"
+"  -addrs LIST   アドレスで削除 (カンマ区切り、ワイルドカード可)\n"
+"  -names LIST   名前で削除 (カンマ区切り、ワイルドカード可)\n"
+"  /PATTERN      アドレスまたは名前が PATTERN に一致するマッピングを一覧\n"
+"\n"
+"グループ接頭辞 (どのエントリでも省略可):\n"
+"  GROUP/ENTRY   例: my/1.2.3.4=host、my/*、lan/gw/10.0.0.1=x\n"
+"                GROUP.H を選択 (-g GROUP と同じ)。\n"
+"                一覧/削除では GROUP/ 配下も検索。\n"
+"\n"
+"明示的な -d/-l では ADDR / NAME / ADDR=NAMES フィルタも使用可。\n"
+"\n"
+"モード:\n"
+"  (引数なし)   hosts.d でシェルを開き、終了後に再構築\n"
+"  -e            hosts.d を GUI エディタで開き、終了後に再構築\n"
+"  -a            追加のみ — グループファイルへ追記 (ADDR があれば省略)\n"
+"  -u            更新のみ — NAMES を置換し、一致をグループファイルへ移動\n"
+"  -d            ADDR および/または NAME で削除\n"
+"  -l            一致マッピングを一覧 (ENTRIES なしなら全部)\n"
+"  -b            a.out [SRCDIR] を構築 (hosts.local + **/*.{H,h,com,net,org,cn})\n"
+"\n"
+"グループファイル (-g/--group NAME またはエントリの GROUP/):\n"
+"  hosts.d 配下の NAME.H に書き込む (NAME はディレクトリを含められる)。\n"
+"  既定グループは by-date/YYYYmmdd.H。\n"
+"  更新/upsert は既存の一致行をグループファイルへ移動。\n"
+"\n"
+"-u/-d/-l と推定形式では ADDR/NAME にワイルドカード (*, ?) を使用可。\n"
+
+#: src/edhosts/cli.py:81
+#, python-brace-format
+msgid ""
+"\n"
+"Report bugs to: <{email}>\n"
+msgstr ""
+"\n"
+"バグ報告先: <{email}>\n"
+
+#: src/edhosts/cli.py:86
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "著作権 (C) {year} {author}\n"
+
+#: src/edhosts/cli.py:88
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "ライセンス AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/edhosts/cli.py:91
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "これは自由ソフトウェアです。自由に変更し再配布できます。\n"
+
+#: src/edhosts/cli.py:93
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "法律で認められる範囲で、一切の保証はありません。\n"
+
+#: src/edhosts/cli.py:110
+#, python-brace-format
+msgid "cannot infer mode from '{entry}' (use ADDR=NAMES, GROUP/..., -addrs, -names, or /PATTERN)"
+msgstr "「{entry}」からモードを推定できません (ADDR=NAMES、GROUP/...、-addrs、-names、/PATTERN のいずれかを使用)"
+
+#: src/edhosts/cli.py:118
+msgid "mixed entry forms; use one of ADDR=NAMES, GROUP/..., -addrs/-names, or /PATTERN"
+msgstr "エントリ形式が混在しています。ADDR=NAMES、GROUP/...、-addrs/-names、/PATTERN のいずれかを使用してください"
+
+#: src/edhosts/cli.py:135
+msgid "-addrs needs a value"
+msgstr "-addrs には値が必要です"
+
+#: src/edhosts/cli.py:146
+msgid "-names needs a value"
+msgstr "-names には値が必要です"
+
+#: src/edhosts/cli.py:191
+#, python-brace-format
+msgid "{opt} needs a value"
+msgstr "{opt} には値が必要です"
+
+#: src/edhosts/cli.py:208
+#, python-brace-format
+msgid "invalid option: {opt}"
+msgstr "無効なオプション: {opt}"
+
+#: src/edhosts/cli.py:229
+#, python-brace-format
+msgid "-addrs/-names cannot be combined with -{mode}"
+msgstr "-addrs/-names は -{mode} と併用できません"
+
+#: src/edhosts/cli.py:245
+msgid "ENTRIES not used with --editor"
+msgstr "--editor では ENTRIES を使用しません"
+
+#: src/edhosts/cli.py:266
+msgid "usage: edhosts -b/--build [SRCDIR]"
+msgstr "使用法: edhosts -b/--build [SRCDIR]"
+
+#: src/edhosts/cli.py:270
+#, python-brace-format
+msgid "internal: unknown mode {mode}"
+msgstr "内部エラー: 不明なモード {mode}"
+
+#: src/edhosts/ops.py:32
+msgid "empty /PATTERN"
+msgstr "/PATTERN が空です"
+
+#: src/edhosts/ops.py:46
+msgid "no ENTRIES to add"
+msgstr "追加する ENTRIES がありません"
+
+#: src/edhosts/ops.py:56
+#, python-brace-format
+msgid "add requires ADDR=NAMES: {entry}"
+msgstr "追加には ADDR=NAMES が必要です: {entry}"
+
+#: src/edhosts/ops.py:58
+#, python-brace-format
+msgid "wildcards not allowed for add: {entry}"
+msgstr "追加ではワイルドカードを使用できません: {entry}"
+
+#: src/edhosts/ops.py:60 src/edhosts/ops.py:157 src/edhosts/ops.py:182
+#, python-brace-format
+msgid "no names in entry: {entry}"
+msgstr "エントリに名前がありません: {entry}"
+
+#: src/edhosts/ops.py:62
+#, python-brace-format
+msgid "skip existing address {addr} (add-only)"
+msgstr "既存アドレス {addr} をスキップ (追加のみ)"
+
+#: src/edhosts/ops.py:67 src/edhosts/ops.py:195
+#, python-brace-format
+msgid "added: {file}: {line}"
+msgstr "追加: {file}: {line}"
+
+#: src/edhosts/ops.py:70
+msgid "nothing added"
+msgstr "何も追加されませんでした"
+
+#: src/edhosts/ops.py:135
+#, python-brace-format
+msgid "removed from: {file} ({n} line(s))"
+msgstr "削除元: {file} ({n} 行)"
+
+#: src/edhosts/ops.py:142
+#, python-brace-format
+msgid "group {file}: {line}"
+msgstr "グループ {file}: {line}"
+
+#: src/edhosts/ops.py:148
+msgid "no ENTRIES to update"
+msgstr "更新する ENTRIES がありません"
+
+#: src/edhosts/ops.py:155
+#, python-brace-format
+msgid "update requires ADDR=NAMES: {entry}"
+msgstr "更新には ADDR=NAMES が必要です: {entry}"
+
+#: src/edhosts/ops.py:160 src/edhosts/ops.py:188
+#, python-brace-format
+msgid "no match to update: {entry}"
+msgstr "更新する一致がありません: {entry}"
+
+#: src/edhosts/ops.py:164
+msgid "nothing updated"
+msgstr "何も更新されませんでした"
+
+#: src/edhosts/ops.py:170
+msgid "no ENTRIES"
+msgstr "ENTRIES がありません"
+
+#: src/edhosts/ops.py:180
+#, python-brace-format
+msgid "expected ADDR=NAMES: {entry}"
+msgstr "ADDR=NAMES が必要です: {entry}"
+
+#: src/edhosts/ops.py:198
+msgid "nothing changed"
+msgstr "変更はありません"
+
+#: src/edhosts/ops.py:236
+msgid "no ENTRIES to delete"
+msgstr "削除する ENTRIES がありません"
+
+#: src/edhosts/ops.py:278
+msgid "no matching entries to delete"
+msgstr "削除する一致エントリがありません"
+
+#: src/edhosts/ops.py:283
+#, python-brace-format
+msgid "delete {file}:{line}: {detail}"
+msgstr "削除 {file}:{line}: {detail}"
+
+#: src/edhosts/ops.py:289
+#, python-brace-format
+msgid "strip {file}:{line}: -> {detail}"
+msgstr "除去 {file}:{line}: -> {detail}"
+
+#: src/edhosts/ops.py:295
+#, python-brace-format
+msgid "Delete/strip {n} matching entry?"
+msgstr "一致する {n} 件のエントリを削除/除去しますか?"
+
+#: src/edhosts/ops.py:297
+#, python-brace-format
+msgid "Delete/strip {n} matching entries?"
+msgstr "一致する {n} 件のエントリを削除/除去しますか?"
+
+#: src/edhosts/ops.py:303
+msgid "aborted"
+msgstr "中止しました"
+
+#: src/edhosts/build.py:19
+#, python-brace-format
+msgid "not a directory: {srcdir}"
+msgstr "ディレクトリではありません: {srcdir}"
+
+#: src/edhosts/build.py:22
+#, python-brace-format
+msgid "compile {path} ..."
+msgstr "{path} をコンパイル中..."
+
+#: src/edhosts/build.py:61
+#, python-brace-format
+msgid "found {n} records."
+msgstr "{n} 件のレコードが見つかりました。"
+
+#: src/edhosts/editor.py:20
+msgid "no editor found (tried: kate, code)"
+msgstr "エディタが見つかりません (試行: kate、code)"
+
+#: src/edhosts/editor.py:25
+#, python-brace-format
+msgid "opening {editor} on {path}"
+msgstr "{editor} で {path} を開いています"
+
+#: src/edhosts/editor.py:33
+msgid "please edit hosts files and Ctrl-D to apply."
+msgstr "hosts ファイルを編集し、Ctrl-D で適用してください。"

@@ -1,0 +1,348 @@
+# Arabic translations for hostsdir package.
+# Copyright (C) 2026 THE hostsdir'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the hostsdir package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hostsdir 0.5.0\n"
+"Report-Msgid-Bugs-To: hostsdir@bodz.net\n"
+"POT-Creation-Date: 2026-12-08 14:50+0800\n"
+"PO-Revision-Date: 2026-12-08 14:50+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ar\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: src/edhosts/cli.py:27
+msgid "Usage: edhosts [OPTIONS] [--] [ENTRIES...]\n"
+msgstr "الاستخدام: edhosts [خيارات] [--] [إدخالات...]\n"
+
+#: src/edhosts/cli.py:28
+msgid "Edit hosts.d fragments and rebuild"
+msgstr "تحرير أجزاء hosts.d وإعادة البناء"
+
+#: src/edhosts/cli.py:30
+msgid "  -e, --editor          Open editor (kate, then code) and rebuild after close\n"
+msgstr "  -e, --editor          فتح المحرر (kate ثم code) وإعادة البناء بعد الإغلاق\n"
+
+#: src/edhosts/cli.py:32
+msgid "  -a, --add             Add only, no update\n"
+msgstr "  -a, --add             إضافة فقط، بلا تحديث\n"
+
+#: src/edhosts/cli.py:33
+msgid "  -u, --update          Update only, no add/delete\n"
+msgstr "  -u, --update          تحديث فقط، بلا إضافة/حذف\n"
+
+#: src/edhosts/cli.py:34
+msgid "  -d, --delete          Remove entries by addr/name\n"
+msgstr "  -d, --delete          إزالة الإدخالات حسب العنوان/الاسم\n"
+
+#: src/edhosts/cli.py:35
+msgid "  -l, --list            List entries matching addr/name\n"
+msgstr "  -l, --list            سرد الإدخالات المطابقة للعنوان/الاسم\n"
+
+#: src/edhosts/cli.py:36
+msgid "  -b, --build           Build a.out from SRCDIR (default: hosts dir)\n"
+msgstr "  -b, --build           بناء a.out من SRCDIR (الافتراضي: مجلد hosts)\n"
+
+#: src/edhosts/cli.py:38
+msgid "  -g, --group=NAME      Target group file NAME.H (default by-date/YYYYmmdd.H)\n"
+msgstr "  -g, --group=NAME      ملف المجموعة الهدف NAME.H (الافتراضي by-date/YYYYmmdd.H)\n"
+
+#: src/edhosts/cli.py:41
+msgid "  -i, --interactive     Confirm deletion (default for interactive tty)\n"
+msgstr "  -i, --interactive     تأكيد الحذف (افتراضي للطرفية التفاعلية)\n"
+
+#: src/edhosts/cli.py:43
+msgid "  -f, --force           Never confirm deletion\n"
+msgstr "  -f, --force           عدم تأكيد الحذف أبداً\n"
+
+#: src/edhosts/cli.py:44
+msgid "  -q, --quiet\n"
+msgstr "  -q, --quiet           الوضع الصامت\n"
+
+#: src/edhosts/cli.py:45
+msgid "  -v, --verbose\n"
+msgstr "  -v, --verbose         الوضع المفصل\n"
+
+#: src/edhosts/cli.py:46
+msgid "  -h, --help\n"
+msgstr "  -h, --help            عرض المساعدة\n"
+
+#: src/edhosts/cli.py:47
+msgid "      --version\n"
+msgstr "      --version         عرض الإصدار\n"
+
+#: src/edhosts/cli.py:50
+msgid ""
+"\n"
+"Entries (mode inferred when -a/-u/-d/-l omitted):\n"
+"  ADDR=NAMES    Add or update, e.g. 1.2.3.4=foo,bar.cat\n"
+"  -addrs LIST   Delete by addresses (comma-separated, wildcards ok)\n"
+"  -names LIST   Delete by names (comma-separated, wildcards ok)\n"
+"  /PATTERN      List mappings matching PATTERN on addr or name\n"
+"\n"
+"Group prefix (optional on any entry):\n"
+"  GROUP/ENTRY   e.g. my/1.2.3.4=host  or  my/*  or  lan/gw/10.0.0.1=x\n"
+"                Selects group file GROUP.H (same as -g GROUP).\n"
+"                For list/delete, also searches files under GROUP/ .\n"
+"\n"
+"With explicit -d/-l, ADDR / NAME / ADDR=NAMES filters are also accepted.\n"
+"\n"
+"Modes:\n"
+"  (no args)     Open a shell in hosts.d; rebuild after exit\n"
+"  -e            Open a GUI editor on hosts.d; rebuild after close\n"
+"  -a            Add only — append to group file (skip if ADDR exists)\n"
+"  -u            Update only — replace NAMES; move matches into group file\n"
+"  -d            Delete by ADDR and/or NAME\n"
+"  -l            List matching mappings (all if no ENTRIES)\n"
+"  -b            Build a.out [SRCDIR] (hosts.local + **/*.{H,h,com,net,org,cn})\n"
+"\n"
+"Group file (-g/--group NAME, or GROUP/ on an entry):\n"
+"  Writes to NAME.H under hosts.d (NAME may include directories).\n"
+"  Default group is by-date/YYYYmmdd.H.\n"
+"  Update/upsert moves existing matching lines into the group file.\n"
+"\n"
+"Wildcards (*, ?) are allowed in ADDR/NAME for -u/-d/-l and inferred forms.\n"
+msgstr ""
+"\n"
+"الإدخالات (يُستنتج الوضع عند حذف -a/-u/-d/-l):\n"
+"  ADDR=NAMES    إضافة أو تحديث، مثل 1.2.3.4=foo,bar.cat\n"
+"  -addrs LIST   حذف حسب العناوين (مفصولة بفواصل، أحرف البدل مسموحة)\n"
+"  -names LIST   حذف حسب الأسماء (مفصولة بفواصل، أحرف البدل مسموحة)\n"
+"  /PATTERN      سرد التعيينات المطابقة لـ PATTERN في العنوان أو الاسم\n"
+"\n"
+"بادئة المجموعة (اختيارية لأي إدخال):\n"
+"  GROUP/ENTRY   مثل my/1.2.3.4=host أو my/* أو lan/gw/10.0.0.1=x\n"
+"                يحدد ملف المجموعة GROUP.H (مثل -g GROUP).\n"
+"                وللسرد/الحذف يبحث أيضاً تحت GROUP/.\n"
+"\n"
+"مع -d/-l الصريحين تُقبل مرشحات ADDR / NAME / ADDR=NAMES أيضاً.\n"
+"\n"
+"الأوضاع:\n"
+"  (بلا معاملات) فتح صدفة في hosts.d؛ إعادة البناء بعد الخروج\n"
+"  -e            فتح محرر رسومي على hosts.d؛ إعادة البناء بعد الإغلاق\n"
+"  -a            إضافة فقط — إلحاق بملف المجموعة (تخطٍّ إن وُجد ADDR)\n"
+"  -u            تحديث فقط — استبدال NAMES؛ نقل التطابقات إلى ملف المجموعة\n"
+"  -d            حذف حسب ADDR و/أو NAME\n"
+"  -l            سرد التعيينات المطابقة (الكل بلا ENTRIES)\n"
+"  -b            بناء a.out [SRCDIR] (hosts.local + **/*.{H,h,com,net,org,cn})\n"
+"\n"
+"ملف المجموعة (-g/--group NAME أو GROUP/ في الإدخال):\n"
+"  يكتب إلى NAME.H تحت hosts.d (قد يتضمن NAME مجلدات).\n"
+"  المجموعة الافتراضية هي by-date/YYYYmmdd.H.\n"
+"  ينقل التحديث/upsert الأسطر المطابقة الموجودة إلى ملف المجموعة.\n"
+"\n"
+"أحرف البدل (*، ?) مسموحة في ADDR/NAME مع -u/-d/-l والأشكال المستنتجة.\n"
+
+#: src/edhosts/cli.py:81
+#, python-brace-format
+msgid ""
+"\n"
+"Report bugs to: <{email}>\n"
+msgstr ""
+"\n"
+"أبلغ عن الأخطاء إلى: <{email}>\n"
+
+#: src/edhosts/cli.py:86
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "حقوق النشر (C) {year} {author}\n"
+
+#: src/edhosts/cli.py:88
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "الترخيص AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/edhosts/cli.py:91
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "هذا برنامج حر: يحق لك تغييره وإعادة توزيعه.\n"
+
+#: src/edhosts/cli.py:93
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "لا يوجد أي ضمان، ضمن الحدود التي يسمح بها القانون.\n"
+
+#: src/edhosts/cli.py:110
+#, python-brace-format
+msgid "cannot infer mode from '{entry}' (use ADDR=NAMES, GROUP/..., -addrs, -names, or /PATTERN)"
+msgstr "تعذر استنتاج الوضع من «{entry}» (استخدم ADDR=NAMES أو GROUP/... أو -addrs أو -names أو /PATTERN)"
+
+#: src/edhosts/cli.py:118
+msgid "mixed entry forms; use one of ADDR=NAMES, GROUP/..., -addrs/-names, or /PATTERN"
+msgstr "أشكال إدخال مختلطة؛ استخدم ADDR=NAMES أو GROUP/... أو -addrs/-names أو /PATTERN"
+
+#: src/edhosts/cli.py:135
+msgid "-addrs needs a value"
+msgstr "يحتاج -addrs إلى قيمة"
+
+#: src/edhosts/cli.py:146
+msgid "-names needs a value"
+msgstr "يحتاج -names إلى قيمة"
+
+#: src/edhosts/cli.py:191
+#, python-brace-format
+msgid "{opt} needs a value"
+msgstr "يحتاج {opt} إلى قيمة"
+
+#: src/edhosts/cli.py:208
+#, python-brace-format
+msgid "invalid option: {opt}"
+msgstr "خيار غير صالح: {opt}"
+
+#: src/edhosts/cli.py:229
+#, python-brace-format
+msgid "-addrs/-names cannot be combined with -{mode}"
+msgstr "لا يمكن جمع -addrs/-names مع -{mode}"
+
+#: src/edhosts/cli.py:245
+msgid "ENTRIES not used with --editor"
+msgstr "لا تُستخدم ENTRIES مع --editor"
+
+#: src/edhosts/cli.py:266
+msgid "usage: edhosts -b/--build [SRCDIR]"
+msgstr "الاستخدام: edhosts -b/--build [SRCDIR]"
+
+#: src/edhosts/cli.py:270
+#, python-brace-format
+msgid "internal: unknown mode {mode}"
+msgstr "داخلي: وضع مجهول {mode}"
+
+#: src/edhosts/ops.py:32
+msgid "empty /PATTERN"
+msgstr "/PATTERN فارغ"
+
+#: src/edhosts/ops.py:46
+msgid "no ENTRIES to add"
+msgstr "لا توجد ENTRIES لإضافتها"
+
+#: src/edhosts/ops.py:56
+#, python-brace-format
+msgid "add requires ADDR=NAMES: {entry}"
+msgstr "تتطلب الإضافة ADDR=NAMES: {entry}"
+
+#: src/edhosts/ops.py:58
+#, python-brace-format
+msgid "wildcards not allowed for add: {entry}"
+msgstr "أحرف البدل غير مسموحة للإضافة: {entry}"
+
+#: src/edhosts/ops.py:60 src/edhosts/ops.py:157 src/edhosts/ops.py:182
+#, python-brace-format
+msgid "no names in entry: {entry}"
+msgstr "لا أسماء في الإدخال: {entry}"
+
+#: src/edhosts/ops.py:62
+#, python-brace-format
+msgid "skip existing address {addr} (add-only)"
+msgstr "تخطي العنوان الموجود {addr} (إضافة فقط)"
+
+#: src/edhosts/ops.py:67 src/edhosts/ops.py:195
+#, python-brace-format
+msgid "added: {file}: {line}"
+msgstr "تمت الإضافة: {file}: {line}"
+
+#: src/edhosts/ops.py:70
+msgid "nothing added"
+msgstr "لم تتم إضافة شيء"
+
+#: src/edhosts/ops.py:135
+#, python-brace-format
+msgid "removed from: {file} ({n} line(s))"
+msgstr "أُزيل من: {file} ({n} سطر/أسطر)"
+
+#: src/edhosts/ops.py:142
+#, python-brace-format
+msgid "group {file}: {line}"
+msgstr "المجموعة {file}: {line}"
+
+#: src/edhosts/ops.py:148
+msgid "no ENTRIES to update"
+msgstr "لا توجد ENTRIES لتحديثها"
+
+#: src/edhosts/ops.py:155
+#, python-brace-format
+msgid "update requires ADDR=NAMES: {entry}"
+msgstr "يتطلب التحديث ADDR=NAMES: {entry}"
+
+#: src/edhosts/ops.py:160 src/edhosts/ops.py:188
+#, python-brace-format
+msgid "no match to update: {entry}"
+msgstr "لا تطابق لتحديثه: {entry}"
+
+#: src/edhosts/ops.py:164
+msgid "nothing updated"
+msgstr "لم يتم تحديث شيء"
+
+#: src/edhosts/ops.py:170
+msgid "no ENTRIES"
+msgstr "لا توجد ENTRIES"
+
+#: src/edhosts/ops.py:180
+#, python-brace-format
+msgid "expected ADDR=NAMES: {entry}"
+msgstr "المتوقع ADDR=NAMES: {entry}"
+
+#: src/edhosts/ops.py:198
+msgid "nothing changed"
+msgstr "لم يتغير شيء"
+
+#: src/edhosts/ops.py:236
+msgid "no ENTRIES to delete"
+msgstr "لا توجد ENTRIES لحذفها"
+
+#: src/edhosts/ops.py:278
+msgid "no matching entries to delete"
+msgstr "لا إدخالات مطابقة لحذفها"
+
+#: src/edhosts/ops.py:283
+#, python-brace-format
+msgid "delete {file}:{line}: {detail}"
+msgstr "حذف {file}:{line}: {detail}"
+
+#: src/edhosts/ops.py:289
+#, python-brace-format
+msgid "strip {file}:{line}: -> {detail}"
+msgstr "إزالة {file}:{line}: -> {detail}"
+
+#: src/edhosts/ops.py:295
+#, python-brace-format
+msgid "Delete/strip {n} matching entry?"
+msgstr "حذف/إزالة إدخال مطابق واحد ({n})؟"
+
+#: src/edhosts/ops.py:297
+#, python-brace-format
+msgid "Delete/strip {n} matching entries?"
+msgstr "حذف/إزالة {n} إدخالات مطابقة؟"
+
+#: src/edhosts/ops.py:303
+msgid "aborted"
+msgstr "أُلغيت العملية"
+
+#: src/edhosts/build.py:19
+#, python-brace-format
+msgid "not a directory: {srcdir}"
+msgstr "ليس مجلداً: {srcdir}"
+
+#: src/edhosts/build.py:22
+#, python-brace-format
+msgid "compile {path} ..."
+msgstr "تجميع {path}..."
+
+#: src/edhosts/build.py:61
+#, python-brace-format
+msgid "found {n} records."
+msgstr "عُثر على {n} سجلات."
+
+#: src/edhosts/editor.py:20
+msgid "no editor found (tried: kate, code)"
+msgstr "لم يُعثر على محرر (جُرّب: kate، code)"
+
+#: src/edhosts/editor.py:25
+#, python-brace-format
+msgid "opening {editor} on {path}"
+msgstr "فتح {path} باستخدام {editor}"
+
+#: src/edhosts/editor.py:33
+msgid "please edit hosts files and Ctrl-D to apply."
+msgstr "يرجى تحرير ملفات hosts والضغط على Ctrl-D للتطبيق."

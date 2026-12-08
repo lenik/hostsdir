@@ -33,6 +33,9 @@ bindir = prefix / get_option('bindir')
 datadir = prefix / get_option('datadir')
 mandir = prefix / get_option('mandir')
 pkgdocdir = datadir / 'doc' / meson.project_name()
+localedir = prefix / get_option('localedir')
+
+subdir('po')
 
 datetime = run_command(
     'sh',
@@ -200,6 +203,22 @@ foreach lang : man_i18n_langs
         _edhosts_i18n,
         'edhosts',
     )
+    _hostsdir_i18n = custom_target(
+        'hostsdir-' + lang + '-man',
+        input: 'man' / lang / 'hostsdir.5.adoc',
+        output: 'hostsdir-' + lang + '.5',
+        command: man_asciidoc_attrs + ['-o', '@OUTPUT@', '@INPUT@'],
+        build_by_default: true,
+    )
+    meson.add_install_script(
+        'sh',
+        '-c',
+        'mkdir -p "${DESTDIR:-}$1" && install -m644 "$2" "${DESTDIR:-}$1/$3.5"',
+        '_',
+        mandir / lang / 'man5',
+        _hostsdir_i18n,
+        'hostsdir',
+    )
 endforeach
 
 test(
@@ -214,7 +233,20 @@ test(
         '-p',
         'test_*.py',
     ],
-    env: ['PYTHONPATH=' + (meson.project_source_root() / 'src')],
+    env: [
+        'PYTHONPATH=' + (meson.project_source_root() / 'src'),
+        'HOSTSDIR_LOCALEDIR=' + (meson.project_build_root() / 'po'),
+    ],
+)
+
+run_target(
+    'posync',
+    command: [
+        find_program('zfr'),
+        'translate',
+        '--sync',
+        '-C', meson.project_source_root(),
+    ],
 )
 
 run_target(

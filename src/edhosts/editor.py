@@ -8,6 +8,7 @@ import shutil
 import subprocess
 from pathlib import Path
 
+from .i18n import _
 from .logutil import die, log1
 
 
@@ -16,12 +17,12 @@ def pick_editor() -> str:
         return "kate"
     if shutil.which("code"):
         return "code"
-    die("no editor found (tried: kate, code)")
+    die(_("no editor found (tried: kate, code)"))
 
 
 def run_editor(hostsdir: Path) -> None:
     ed = pick_editor()
-    log1(f"opening {ed} on {hostsdir}")
+    log1(_("opening {editor} on {path}").format(editor=ed, path=hostsdir))
     if ed == "kate":
         subprocess.run(["kate", "-b", str(hostsdir)], check=False)
     else:
@@ -29,6 +30,6 @@ def run_editor(hostsdir: Path) -> None:
 
 
 def run_shell(hostsdir: Path) -> None:
-    log1("please edit hosts files and Ctrl-D to apply.")
+    log1(_("please edit hosts files and Ctrl-D to apply."))
     shell = os.environ.get("SHELL", "/bin/bash")
     subprocess.run([shell], cwd=str(hostsdir), check=False)

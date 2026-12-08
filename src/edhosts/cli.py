@@ -11,75 +11,86 @@ import edhosts
 import edhosts.logutil as logutil
 from .build import build_a_out, rebuild
 from .editor import run_editor, run_shell
+from .i18n import _, init_i18n
 from .logutil import die
 from .ops import do_add, do_delete, do_list, do_update, do_upsert
 from .parse import split_group_entry
 from .paths import resolve_hostsdir
 
 PACKAGE = "hostsdir"
-PROGRAM_TITLE = "Edit hosts.d fragments and rebuild"
 AUTHOR = "Lenik"
 EMAIL = "hostsdir@bodz.net"
 YEAR = 2026
 
-HELP_MORE = """
-Entries (mode inferred when -a/-u/-d/-l omitted):
-  ADDR=NAMES    Add or update, e.g. 1.2.3.4=foo,bar.cat
-  -addrs LIST   Delete by addresses (comma-separated, wildcards ok)
-  -names LIST   Delete by names (comma-separated, wildcards ok)
-  /PATTERN      List mappings matching PATTERN on addr or name
-
-Group prefix (optional on any entry):
-  GROUP/ENTRY   e.g. my/1.2.3.4=host  or  my/*  or  lan/gw/10.0.0.1=x
-                Selects group file GROUP.H (same as -g GROUP).
-                For list/delete, also searches files under GROUP/ .
-
-With explicit -d/-l, ADDR / NAME / ADDR=NAMES filters are also accepted.
-
-Modes:
-  (no args)     Open a shell in hosts.d; rebuild after exit
-  -e            Open a GUI editor on hosts.d; rebuild after close
-  -a            Add only — append to group file (skip if ADDR exists)
-  -u            Update only — replace NAMES; move matches into group file
-  -d            Delete by ADDR and/or NAME
-  -l            List matching mappings (all if no ENTRIES)
-  -b            Build a.out [SRCDIR] (hosts.local + **/*.{H,h,com,net,org,cn})
-
-Group file (-g/--group NAME, or GROUP/ on an entry):
-  Writes to NAME.H under hosts.d (NAME may include directories).
-  Default group is by-date/YYYYmmdd.H.
-  Update/upsert moves existing matching lines into the group file.
-
-Wildcards (*, ?) are allowed in ADDR/NAME for -u/-d/-l and inferred forms.
-"""
-
 
 def usage(out: TextIO) -> None:
-    out.write("Usage: edhosts [OPTIONS] [--] [ENTRIES...]\n")
-    out.write(f"{PROGRAM_TITLE}\n\n")
-    out.write("  -e, --editor          Open editor (kate, then code) and rebuild after close\n")
-    out.write("  -a, --add             Add only, no update\n")
-    out.write("  -u, --update          Update only, no add/delete\n")
-    out.write("  -d, --delete          Remove entries by addr/name\n")
-    out.write("  -l, --list            List entries matching addr/name\n")
-    out.write("  -b, --build           Build a.out from SRCDIR (default: hosts dir)\n")
-    out.write("  -g, --group=NAME      Target group file NAME.H (default by-date/YYYYmmdd.H)\n")
-    out.write("  -i, --interactive     Confirm deletion (default for interactive tty)\n")
-    out.write("  -f, --force           Never confirm deletion\n")
-    out.write("  -q, --quiet\n")
-    out.write("  -v, --verbose\n")
-    out.write("  -h, --help\n")
-    out.write("      --version\n")
-    out.write(HELP_MORE)
-    out.write(f"\nReport bugs to: <{EMAIL}>\n")
+    out.write(_("Usage: edhosts [OPTIONS] [--] [ENTRIES...]\n"))
+    out.write(_("Edit hosts.d fragments and rebuild") + "\n\n")
+    out.write(
+        _("  -e, --editor          Open editor (kate, then code) and rebuild after close\n")
+    )
+    out.write(_("  -a, --add             Add only, no update\n"))
+    out.write(_("  -u, --update          Update only, no add/delete\n"))
+    out.write(_("  -d, --delete          Remove entries by addr/name\n"))
+    out.write(_("  -l, --list            List entries matching addr/name\n"))
+    out.write(_("  -b, --build           Build a.out from SRCDIR (default: hosts dir)\n"))
+    out.write(
+        _("  -g, --group=NAME      Target group file NAME.H (default by-date/YYYYmmdd.H)\n")
+    )
+    out.write(
+        _("  -i, --interactive     Confirm deletion (default for interactive tty)\n")
+    )
+    out.write(_("  -f, --force           Never confirm deletion\n"))
+    out.write(_("  -q, --quiet\n"))
+    out.write(_("  -v, --verbose\n"))
+    out.write(_("  -h, --help\n"))
+    out.write(_("      --version\n"))
+    out.write(
+        _(
+            "\n"
+            "Entries (mode inferred when -a/-u/-d/-l omitted):\n"
+            "  ADDR=NAMES    Add or update, e.g. 1.2.3.4=foo,bar.cat\n"
+            "  -addrs LIST   Delete by addresses (comma-separated, wildcards ok)\n"
+            "  -names LIST   Delete by names (comma-separated, wildcards ok)\n"
+            "  /PATTERN      List mappings matching PATTERN on addr or name\n"
+            "\n"
+            "Group prefix (optional on any entry):\n"
+            "  GROUP/ENTRY   e.g. my/1.2.3.4=host  or  my/*  or  lan/gw/10.0.0.1=x\n"
+            "                Selects group file GROUP.H (same as -g GROUP).\n"
+            "                For list/delete, also searches files under GROUP/ .\n"
+            "\n"
+            "With explicit -d/-l, ADDR / NAME / ADDR=NAMES filters are also accepted.\n"
+            "\n"
+            "Modes:\n"
+            "  (no args)     Open a shell in hosts.d; rebuild after exit\n"
+            "  -e            Open a GUI editor on hosts.d; rebuild after close\n"
+            "  -a            Add only — append to group file (skip if ADDR exists)\n"
+            "  -u            Update only — replace NAMES; move matches into group file\n"
+            "  -d            Delete by ADDR and/or NAME\n"
+            "  -l            List matching mappings (all if no ENTRIES)\n"
+            "  -b            Build a.out [SRCDIR] (hosts.local + **/*.{H,h,com,net,org,cn})\n"
+            "\n"
+            "Group file (-g/--group NAME, or GROUP/ on an entry):\n"
+            "  Writes to NAME.H under hosts.d (NAME may include directories).\n"
+            "  Default group is by-date/YYYYmmdd.H.\n"
+            "  Update/upsert moves existing matching lines into the group file.\n"
+            "\n"
+            "Wildcards (*, ?) are allowed in ADDR/NAME for -u/-d/-l and inferred forms.\n"
+        )
+    )
+    out.write(_("\nReport bugs to: <{email}>\n").format(email=EMAIL))
 
 
 def show_version(out: TextIO, version: str) -> None:
     out.write(f"edhosts {version}\n")
-    out.write(f"Copyright (C) {YEAR} {AUTHOR}\n")
-    out.write("License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n")
-    out.write("This is free software: you are free to change and redistribute it.\n")
-    out.write("There is NO WARRANTY, to the extent permitted by law.\n")
+    out.write(_("Copyright (C) {year} {author}\n").format(year=YEAR, author=AUTHOR))
+    out.write(
+        _("License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n")
+    )
+    out.write(
+        _("This is free software: you are free to change and redistribute it.\n")
+    )
+    out.write(_("There is NO WARRANTY, to the extent permitted by law.\n"))
 
 
 def infer_mode_from_entries(entries: list[str]) -> str:
@@ -95,14 +106,18 @@ def infer_mode_from_entries(entries: list[str]) -> str:
             kinds.append("list")
         else:
             die(
-                f"cannot infer mode from '{e}' "
-                "(use ADDR=NAMES, GROUP/..., -addrs, -names, or /PATTERN)"
+                _(
+                    "cannot infer mode from '{entry}' "
+                    "(use ADDR=NAMES, GROUP/..., -addrs, -names, or /PATTERN)"
+                ).format(entry=e)
             )
     kind = kinds[0]
     if any(k != kind for k in kinds):
         die(
-            "mixed entry forms; use one of ADDR=NAMES, GROUP/..., "
-            "-addrs/-names, or /PATTERN"
+            _(
+                "mixed entry forms; use one of ADDR=NAMES, GROUP/..., "
+                "-addrs/-names, or /PATTERN"
+            )
         )
     return kind
 
@@ -117,7 +132,7 @@ def _extract_addrs_names(argv: list[str]) -> tuple[list[str], str | None, list[s
         if a == "-addrs":
             i += 1
             if i >= len(argv):
-                die("-addrs needs a value")
+                die(_("-addrs needs a value"))
             pending_mode = "delete"
             for tok in argv[i].split(","):
                 tok = tok.replace(" ", "")
@@ -128,7 +143,7 @@ def _extract_addrs_names(argv: list[str]) -> tuple[list[str], str | None, list[s
         if a == "-names":
             i += 1
             if i >= len(argv):
-                die("-names needs a value")
+                die(_("-names needs a value"))
             pending_mode = "delete"
             for tok in argv[i].split(","):
                 tok = tok.replace(" ", "")
@@ -173,7 +188,7 @@ def parse_options(
         elif a in ("-g", "--group"):
             i += 1
             if i >= len(argv):
-                die(f"{a} needs a value")
+                die(_("{opt} needs a value").format(opt=a))
             group = argv[i]
         elif a.startswith("--group="):
             group = a.split("=", 1)[1]
@@ -190,7 +205,7 @@ def parse_options(
             entries.extend(argv[i + 1 :])
             break
         elif a.startswith("-") and a != "-":
-            die(f"invalid option: {a}")
+            die(_("invalid option: {opt}").format(opt=a))
         else:
             entries.append(a)
         i += 1
@@ -203,12 +218,16 @@ def main(argv: list[str] | None = None, *, version: str | None = None) -> int:
     if version:
         edhosts.__version__ = version
 
+    init_i18n(argv[0] if argv else "edhosts")
+
     rest, pending_mode, pending_entries = _extract_addrs_names(argv[1:])
     mode, group, interactive_set, force, entries = parse_options(rest)
 
     if pending_mode:
         if mode is not None and mode != pending_mode and mode != "delete":
-            die(f"-addrs/-names cannot be combined with -{mode}")
+            die(
+                _("-addrs/-names cannot be combined with -{mode}").format(mode=mode)
+            )
         mode = "delete"
         entries = entries + pending_entries
 
@@ -223,7 +242,7 @@ def main(argv: list[str] | None = None, *, version: str | None = None) -> int:
         rebuild(hostsdir)
     elif mode == "editor":
         if entries:
-            die("ENTRIES not used with --editor")
+            die(_("ENTRIES not used with --editor"))
         run_editor(hostsdir)
         rebuild(hostsdir)
     elif mode == "add":
@@ -244,9 +263,9 @@ def main(argv: list[str] | None = None, *, version: str | None = None) -> int:
         do_list(hostsdir, entries, group)
     elif mode == "build":
         if len(entries) > 1:
-            die("usage: edhosts -b/--build [SRCDIR]")
+            die(_("usage: edhosts -b/--build [SRCDIR]"))
         src = Path(entries[0]) if entries else hostsdir
         build_a_out(src)
     else:
-        die(f"internal: unknown mode {mode}")
+        die(_("internal: unknown mode {mode}").format(mode=mode))
     return 0

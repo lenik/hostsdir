@@ -1,0 +1,62 @@
+= hostsdir(5)
+Lenik <hostsdir@bodz.net>
+v{project-version}, {project-year}
+:nofooter:
+:doctype: manpage
+:manmanual: 文件格式
+:mansource: hostsdir {project-version}
+:man-linkstyle: pass:[blue R < >]
+
+== Name
+
+hostsdir - 将分段的 hosts(5) 源文件编译为单个文件
+
+== Description
+
+*hostsdir* 项目管理 */etc/hosts.d* 下许多小型 hosts 映射片段。
+*edhosts*(1) 将它们连接成单个 *a.out* 文件。
+一个简洁的 *Makefile* 可以调用 `edhosts -b .`。
+
+== Layout
+
+片段文件以递归方式匹配以下模式 ::
+  pass:[**/*.{H,h,com,net,org,cn}]
+
+*hosts.local*::
+  基础或本地映射（若存在，则首先连接）。
+
+*by-date/YYYYmmdd.H*::
+  *edhosts*(1) 创建新条目时使用的默认分组文件。
+
+*_GROUP_.H*::
+  命名分组文件（可以位于子目录中，例如 `lan/gw.H`）。
+
+片段应以编辑器模式行开头：
+
+----
+# -*- mode: hosts -*-
+# vim: set filetype=hosts :
+----
+
+本项目为 Vim、Emacs、GtkSourceView/Pluma 和 VS Code/Cursor
+提供语言模式（VSIX *hostsdir*）。
+
+== Build
+
+----
+edhosts -b /etc/hosts.d
+make -C /etc/hosts.d
+----
+
+== Author
+
+由 {project-author} <{project-email}> 编写。
+
+== Copyright
+
+版权所有 \(C) {project-year}。
+许可证 AGPL-3.0-or-later。
+
+== See also
+
+*edhosts*(1), *hosts*(5), *hostname*(7)

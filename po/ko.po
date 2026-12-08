@@ -1,0 +1,349 @@
+# Korean translations for hostsdir package.
+# Copyright (C) 2026 THE hostsdir'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the hostsdir package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: hostsdir 0.5.0\n"
+"Report-Msgid-Bugs-To: hostsdir@bodz.net\n"
+"POT-Creation-Date: 2026-12-08 14:50+0800\n"
+"PO-Revision-Date: 2026-12-08 14:50+0800\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: ko\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/edhosts/cli.py:27
+msgid "Usage: edhosts [OPTIONS] [--] [ENTRIES...]\n"
+msgstr "사용법: edhosts [옵션] [--] [항목...]\n"
+
+#: src/edhosts/cli.py:28
+msgid "Edit hosts.d fragments and rebuild"
+msgstr "hosts.d 조각 편집 및 재빌드"
+
+#: src/edhosts/cli.py:30
+msgid "  -e, --editor          Open editor (kate, then code) and rebuild after close\n"
+msgstr "  -e, --editor          편집기(kate, 이후 code)를 열고 닫은 뒤 재빌드\n"
+
+#: src/edhosts/cli.py:32
+msgid "  -a, --add             Add only, no update\n"
+msgstr "  -a, --add             추가만 하고 갱신하지 않음\n"
+
+#: src/edhosts/cli.py:33
+msgid "  -u, --update          Update only, no add/delete\n"
+msgstr "  -u, --update          갱신만 하고 추가/삭제하지 않음\n"
+
+#: src/edhosts/cli.py:34
+msgid "  -d, --delete          Remove entries by addr/name\n"
+msgstr "  -d, --delete          주소/이름으로 항목 제거\n"
+
+#: src/edhosts/cli.py:35
+msgid "  -l, --list            List entries matching addr/name\n"
+msgstr "  -l, --list            주소/이름과 일치하는 항목 나열\n"
+
+#: src/edhosts/cli.py:36
+msgid "  -b, --build           Build a.out from SRCDIR (default: hosts dir)\n"
+msgstr "  -b, --build           SRCDIR에서 a.out 빌드(기본: hosts 디렉터리)\n"
+
+#: src/edhosts/cli.py:38
+msgid "  -g, --group=NAME      Target group file NAME.H (default by-date/YYYYmmdd.H)\n"
+msgstr "  -g, --group=NAME      대상 그룹 파일 NAME.H(기본 by-date/YYYYmmdd.H)\n"
+
+#: src/edhosts/cli.py:41
+msgid "  -i, --interactive     Confirm deletion (default for interactive tty)\n"
+msgstr "  -i, --interactive     삭제 확인(대화형 tty의 기본값)\n"
+
+#: src/edhosts/cli.py:43
+msgid "  -f, --force           Never confirm deletion\n"
+msgstr "  -f, --force           삭제를 확인하지 않음\n"
+
+#: src/edhosts/cli.py:44
+msgid "  -q, --quiet\n"
+msgstr "  -q, --quiet           조용한 모드\n"
+
+#: src/edhosts/cli.py:45
+msgid "  -v, --verbose\n"
+msgstr "  -v, --verbose         상세 모드\n"
+
+#: src/edhosts/cli.py:46
+msgid "  -h, --help\n"
+msgstr "  -h, --help            도움말 표시\n"
+
+#: src/edhosts/cli.py:47
+msgid "      --version\n"
+msgstr "      --version         버전 표시\n"
+
+#: src/edhosts/cli.py:50
+msgid ""
+"\n"
+"Entries (mode inferred when -a/-u/-d/-l omitted):\n"
+"  ADDR=NAMES    Add or update, e.g. 1.2.3.4=foo,bar.cat\n"
+"  -addrs LIST   Delete by addresses (comma-separated, wildcards ok)\n"
+"  -names LIST   Delete by names (comma-separated, wildcards ok)\n"
+"  /PATTERN      List mappings matching PATTERN on addr or name\n"
+"\n"
+"Group prefix (optional on any entry):\n"
+"  GROUP/ENTRY   e.g. my/1.2.3.4=host  or  my/*  or  lan/gw/10.0.0.1=x\n"
+"                Selects group file GROUP.H (same as -g GROUP).\n"
+"                For list/delete, also searches files under GROUP/ .\n"
+"\n"
+"With explicit -d/-l, ADDR / NAME / ADDR=NAMES filters are also accepted.\n"
+"\n"
+"Modes:\n"
+"  (no args)     Open a shell in hosts.d; rebuild after exit\n"
+"  -e            Open a GUI editor on hosts.d; rebuild after close\n"
+"  -a            Add only — append to group file (skip if ADDR exists)\n"
+"  -u            Update only — replace NAMES; move matches into group file\n"
+"  -d            Delete by ADDR and/or NAME\n"
+"  -l            List matching mappings (all if no ENTRIES)\n"
+"  -b            Build a.out [SRCDIR] (hosts.local + **/*.{H,h,com,net,org,cn})\n"
+"\n"
+"Group file (-g/--group NAME, or GROUP/ on an entry):\n"
+"  Writes to NAME.H under hosts.d (NAME may include directories).\n"
+"  Default group is by-date/YYYYmmdd.H.\n"
+"  Update/upsert moves existing matching lines into the group file.\n"
+"\n"
+"Wildcards (*, ?) are allowed in ADDR/NAME for -u/-d/-l and inferred forms.\n"
+msgstr ""
+"\n"
+"항목(-a/-u/-d/-l 생략 시 모드 추론):\n"
+"  ADDR=NAMES    추가 또는 갱신. 예: 1.2.3.4=foo,bar.cat\n"
+"  -addrs LIST   주소로 삭제(쉼표 구분, 와일드카드 허용)\n"
+"  -names LIST   이름으로 삭제(쉼표 구분, 와일드카드 허용)\n"
+"  /PATTERN      주소 또는 이름이 PATTERN과 일치하는 매핑 나열\n"
+"\n"
+"그룹 접두사(모든 항목에서 선택 사항):\n"
+"  GROUP/ENTRY   예: my/1.2.3.4=host, my/*, lan/gw/10.0.0.1=x\n"
+"                그룹 파일 GROUP.H 선택(-g GROUP과 같음).\n"
+"                목록/삭제 시 GROUP/ 아래 파일도 검색.\n"
+"\n"
+"명시적 -d/-l에서는 ADDR / NAME / ADDR=NAMES 필터도 허용.\n"
+"\n"
+"모드:\n"
+"  (인자 없음)  hosts.d에서 셸을 열고 종료 후 재빌드\n"
+"  -e            hosts.d를 GUI 편집기로 열고 닫은 뒤 재빌드\n"
+"  -a            추가만 — 그룹 파일에 덧붙임(ADDR가 있으면 건너뜀)\n"
+"  -u            갱신만 — NAMES를 바꾸고 일치 항목을 그룹 파일로 옮김\n"
+"  -d            ADDR 및/또는 NAME으로 삭제\n"
+"  -l            일치 매핑 나열(ENTRIES가 없으면 모두)\n"
+"  -b            a.out [SRCDIR] 빌드(hosts.local + **/*.{H,h,com,net,org,cn})\n"
+"\n"
+"그룹 파일(-g/--group NAME 또는 항목의 GROUP/):\n"
+"  hosts.d 아래 NAME.H에 기록(NAME에 디렉터리 포함 가능).\n"
+"  기본 그룹은 by-date/YYYYmmdd.H.\n"
+"  갱신/upsert는 기존 일치 줄을 그룹 파일로 옮김.\n"
+"\n"
+"-u/-d/-l 및 추론 형식에서 ADDR/NAME에 와일드카드(*, ?) 허용.\n"
+
+#: src/edhosts/cli.py:81
+#, python-brace-format
+msgid ""
+"\n"
+"Report bugs to: <{email}>\n"
+msgstr ""
+"\n"
+"버그 보고: <{email}>\n"
+
+#: src/edhosts/cli.py:86
+#, python-brace-format
+msgid "Copyright (C) {year} {author}\n"
+msgstr "저작권 (C) {year} {author}\n"
+
+#: src/edhosts/cli.py:88
+msgid "License AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+msgstr "라이선스 AGPL-3.0-or-later: <https://www.gnu.org/licenses/agpl-3.0.html>\n"
+
+#: src/edhosts/cli.py:91
+msgid "This is free software: you are free to change and redistribute it.\n"
+msgstr "이 프로그램은 자유 소프트웨어이며 자유롭게 변경하고 재배포할 수 있습니다.\n"
+
+#: src/edhosts/cli.py:93
+msgid "There is NO WARRANTY, to the extent permitted by law.\n"
+msgstr "법이 허용하는 범위에서 어떠한 보증도 없습니다.\n"
+
+#: src/edhosts/cli.py:110
+#, python-brace-format
+msgid "cannot infer mode from '{entry}' (use ADDR=NAMES, GROUP/..., -addrs, -names, or /PATTERN)"
+msgstr "'{entry}'에서 모드를 추론할 수 없음(ADDR=NAMES, GROUP/..., -addrs, -names 또는 /PATTERN 사용)"
+
+#: src/edhosts/cli.py:118
+msgid "mixed entry forms; use one of ADDR=NAMES, GROUP/..., -addrs/-names, or /PATTERN"
+msgstr "항목 형식이 섞임. ADDR=NAMES, GROUP/..., -addrs/-names 또는 /PATTERN 중 하나를 사용하세요"
+
+#: src/edhosts/cli.py:135
+msgid "-addrs needs a value"
+msgstr "-addrs에 값이 필요함"
+
+#: src/edhosts/cli.py:146
+msgid "-names needs a value"
+msgstr "-names에 값이 필요함"
+
+#: src/edhosts/cli.py:191
+#, python-brace-format
+msgid "{opt} needs a value"
+msgstr "{opt}에 값이 필요함"
+
+#: src/edhosts/cli.py:208
+#, python-brace-format
+msgid "invalid option: {opt}"
+msgstr "잘못된 옵션: {opt}"
+
+#: src/edhosts/cli.py:229
+#, python-brace-format
+msgid "-addrs/-names cannot be combined with -{mode}"
+msgstr "-addrs/-names는 -{mode}와 함께 쓸 수 없음"
+
+#: src/edhosts/cli.py:245
+msgid "ENTRIES not used with --editor"
+msgstr "--editor에는 ENTRIES를 사용하지 않음"
+
+#: src/edhosts/cli.py:266
+msgid "usage: edhosts -b/--build [SRCDIR]"
+msgstr "사용법: edhosts -b/--build [SRCDIR]"
+
+#: src/edhosts/cli.py:270
+#, python-brace-format
+msgid "internal: unknown mode {mode}"
+msgstr "내부 오류: 알 수 없는 모드 {mode}"
+
+#: src/edhosts/ops.py:32
+msgid "empty /PATTERN"
+msgstr "빈 /PATTERN"
+
+#: src/edhosts/ops.py:46
+msgid "no ENTRIES to add"
+msgstr "추가할 ENTRIES 없음"
+
+#: src/edhosts/ops.py:56
+#, python-brace-format
+msgid "add requires ADDR=NAMES: {entry}"
+msgstr "추가에는 ADDR=NAMES가 필요함: {entry}"
+
+#: src/edhosts/ops.py:58
+#, python-brace-format
+msgid "wildcards not allowed for add: {entry}"
+msgstr "추가에는 와일드카드를 쓸 수 없음: {entry}"
+
+#: src/edhosts/ops.py:60 src/edhosts/ops.py:157 src/edhosts/ops.py:182
+#, python-brace-format
+msgid "no names in entry: {entry}"
+msgstr "항목에 이름이 없음: {entry}"
+
+#: src/edhosts/ops.py:62
+#, python-brace-format
+msgid "skip existing address {addr} (add-only)"
+msgstr "기존 주소 {addr} 건너뜀(추가만)"
+
+#: src/edhosts/ops.py:67 src/edhosts/ops.py:195
+#, python-brace-format
+msgid "added: {file}: {line}"
+msgstr "추가됨: {file}: {line}"
+
+#: src/edhosts/ops.py:70
+msgid "nothing added"
+msgstr "추가된 내용 없음"
+
+#: src/edhosts/ops.py:135
+#, python-brace-format
+msgid "removed from: {file} ({n} line(s))"
+msgstr "제거 위치: {file}({n}줄)"
+
+#: src/edhosts/ops.py:142
+#, python-brace-format
+msgid "group {file}: {line}"
+msgstr "그룹 {file}: {line}"
+
+#: src/edhosts/ops.py:148
+msgid "no ENTRIES to update"
+msgstr "갱신할 ENTRIES 없음"
+
+#: src/edhosts/ops.py:155
+#, python-brace-format
+msgid "update requires ADDR=NAMES: {entry}"
+msgstr "갱신에는 ADDR=NAMES가 필요함: {entry}"
+
+#: src/edhosts/ops.py:160 src/edhosts/ops.py:188
+#, python-brace-format
+msgid "no match to update: {entry}"
+msgstr "갱신할 일치 항목 없음: {entry}"
+
+#: src/edhosts/ops.py:164
+msgid "nothing updated"
+msgstr "갱신된 내용 없음"
+
+#: src/edhosts/ops.py:170
+msgid "no ENTRIES"
+msgstr "ENTRIES 없음"
+
+#: src/edhosts/ops.py:180
+#, python-brace-format
+msgid "expected ADDR=NAMES: {entry}"
+msgstr "ADDR=NAMES 형식이어야 함: {entry}"
+
+#: src/edhosts/ops.py:198
+msgid "nothing changed"
+msgstr "변경된 내용 없음"
+
+#: src/edhosts/ops.py:236
+msgid "no ENTRIES to delete"
+msgstr "삭제할 ENTRIES 없음"
+
+#: src/edhosts/ops.py:278
+msgid "no matching entries to delete"
+msgstr "삭제할 일치 항목 없음"
+
+#: src/edhosts/ops.py:283
+#, python-brace-format
+msgid "delete {file}:{line}: {detail}"
+msgstr "삭제 {file}:{line}: {detail}"
+
+#: src/edhosts/ops.py:289
+#, python-brace-format
+msgid "strip {file}:{line}: -> {detail}"
+msgstr "제거 {file}:{line}: -> {detail}"
+
+#: src/edhosts/ops.py:295
+#, python-brace-format
+msgid "Delete/strip {n} matching entry?"
+msgstr "일치 항목 {n}개를 삭제/제거할까요?"
+
+#: src/edhosts/ops.py:297
+#, python-brace-format
+msgid "Delete/strip {n} matching entries?"
+msgstr "일치 항목 {n}개를 삭제/제거할까요?"
+
+#: src/edhosts/ops.py:303
+msgid "aborted"
+msgstr "중단됨"
+
+#: src/edhosts/build.py:19
+#, python-brace-format
+msgid "not a directory: {srcdir}"
+msgstr "디렉터리가 아님: {srcdir}"
+
+#: src/edhosts/build.py:22
+#, python-brace-format
+msgid "compile {path} ..."
+msgstr "{path} 컴파일 중..."
+
+#: src/edhosts/build.py:61
+#, python-brace-format
+msgid "found {n} records."
+msgstr "레코드 {n}개를 찾음."
+
+#: src/edhosts/editor.py:20
+msgid "no editor found (tried: kate, code)"
+msgstr "편집기를 찾지 못함(시도: kate, code)"
+
+#: src/edhosts/editor.py:25
+#, python-brace-format
+msgid "opening {editor} on {path}"
+msgstr "{editor}로 {path} 여는 중"
+
+#: src/edhosts/editor.py:33
+msgid "please edit hosts files and Ctrl-D to apply."
+msgstr "hosts 파일을 편집하고 Ctrl-D를 눌러 적용하세요."

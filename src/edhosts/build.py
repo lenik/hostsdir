@@ -8,6 +8,7 @@ import re
 import tempfile
 from pathlib import Path
 
+from .i18n import _
 from .logutil import die, log1
 from .paths import host_files
 
@@ -15,10 +16,10 @@ from .paths import host_files
 def build_a_out(srcdir: Path) -> None:
     """Concatenate hosts.local + fragment tree into SRCDIR/a.out."""
     if not srcdir.is_dir():
-        die(f"not a directory: {srcdir}")
+        die(_("not a directory: {srcdir}").format(srcdir=srcdir))
 
     out = srcdir / "a.out"
-    log1(f"compile {out} ...")
+    log1(_("compile {path} ...").format(path=out))
 
     chunks: list[str] = []
     local = srcdir / "hosts.local"
@@ -57,7 +58,7 @@ def build_a_out(srcdir: Path) -> None:
         for line in out.read_text(encoding="utf-8", errors="replace").splitlines()
         if not nonempty.match(line)
     )
-    log1(f"found {records} records.")
+    log1(_("found {n} records.").format(n=records))
 
 
 def rebuild(hostsdir: Path) -> None:
