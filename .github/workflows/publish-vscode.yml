@@ -1,0 +1,55 @@
+name: Publish VS Code extension
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: editors/vscode
+    permissions:
+      contents: read
+      id-token: write # Marketplace --oidc + Open VSX --trusted-publishing
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+          cache-dependency-path: editors/vscode/pnpm-lock.yaml
+      - name: Install
+        run: pnpm install
+      - name: Package VSIX (Marketplace / Lenik)
+        run: pnpm exec vsce package --no-dependencies
+      - name: Publish to Visual Studio Marketplace (OIDC)
+        run: |
+          set -euo pipefail
+          VSIX=$(ls -1 hostsdir-*.vsix | sort -V | tail -1)
+          echo "Publishing $VSIX to Marketplace via trusted publishing …"
+          unset VSCE_PAT || true
+          pnpm exec vsce publish --oidc --packagePath "$VSIX"
+      - name: Publish to Open VSX (OIDC)
+        run: |
+          set -euo pipefail
+          # Open VSX trusted publishing matches publisher ↔ namespace case-sensitively
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("package.json")
+          d = json.loads(p.read_text())
+          d["publisher"] = "lenik"
+          p.write_text(json.dumps(d, indent=2) + "\n")
+          print("publisher rewritten to", d["publisher"], "for Open VSX pack")
+          PY
+          pnpm exec vsce package --no-dependencies
+          VSIX=$(ls -1 hostsdir-*.vsix | sort -V | tail -1)
+          echo "Publishing $VSIX to Open VSX via trusted publishing …"
+          unset OVSX_PAT || true
+          pnpm exec ovsx publish --trusted-publishing "$VSIX"
