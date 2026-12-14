@@ -48,6 +48,23 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+OpenWrt 등 임베디드(또는 `HOSTSDIR_ONE_NAME=1`)에서 *edhosts* 는
+다중 별칭 줄을 주소당 이름 하나로 다시 씁니다:
+
+----
+1.2.3.4 a b c
+----
+
+↓
+
+----
+1.2.3.4 a
+1.2.3.4 b
+1.2.3.4 c
+----
+
+`HOSTSDIR_ONE_NAME=0` 이면 OpenWrt 에서도 별칭을 한 줄에 유지합니다.
+
 == Watch
 
 선택 서비스 *hostsdir-watch* 는 *inotifywait*(1)(또는 *fsnotifywait*)로

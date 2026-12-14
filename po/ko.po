@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: hostsdir 0.5.0\n"
-"Report-Msgid-Bugs-To: hostsdir@bodz.net\n"
-"POT-Creation-Date: 2026-12-08 14:50+0800\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 22:52+0800\n"
 "PO-Revision-Date: 2026-12-08 14:50+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,25 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
+
+#: src/edhosts/build.py:39
+#, python-brace-format
+msgid "not a directory: {srcdir}"
+msgstr "디렉터리가 아님: {srcdir}"
+
+#: src/edhosts/build.py:42
+#, python-brace-format
+msgid "compile {path} ..."
+msgstr "{path} 컴파일 중..."
+
+#: src/edhosts/build.py:48
+msgid "plain hosts format (dnsmasq; no indent)"
+msgstr "순수 hosts 형식(dnsmasq; 들여쓰기 없음)"
+
+#: src/edhosts/build.py:89
+#, python-brace-format
+msgid "found {n} records."
+msgstr "레코드 {n}개를 찾음."
 
 #: src/edhosts/cli.py:27
 msgid "Usage: edhosts [OPTIONS] [--] [ENTRIES...]\n"
@@ -210,6 +229,19 @@ msgstr "사용법: edhosts -b/--build [SRCDIR]"
 msgid "internal: unknown mode {mode}"
 msgstr "내부 오류: 알 수 없는 모드 {mode}"
 
+#: src/edhosts/editor.py:20
+msgid "no editor found (tried: kate, code)"
+msgstr "편집기를 찾지 못함(시도: kate, code)"
+
+#: src/edhosts/editor.py:25
+#, python-brace-format
+msgid "opening {editor} on {path}"
+msgstr "{editor}로 {path} 여는 중"
+
+#: src/edhosts/editor.py:33
+msgid "please edit hosts files and Ctrl-D to apply."
+msgstr "hosts 파일을 편집하고 Ctrl-D를 눌러 적용하세요."
+
 #: src/edhosts/ops.py:32
 msgid "empty /PATTERN"
 msgstr "빈 /PATTERN"
@@ -319,31 +351,3 @@ msgstr "일치 항목 {n}개를 삭제/제거할까요?"
 #: src/edhosts/ops.py:303
 msgid "aborted"
 msgstr "중단됨"
-
-#: src/edhosts/build.py:19
-#, python-brace-format
-msgid "not a directory: {srcdir}"
-msgstr "디렉터리가 아님: {srcdir}"
-
-#: src/edhosts/build.py:22
-#, python-brace-format
-msgid "compile {path} ..."
-msgstr "{path} 컴파일 중..."
-
-#: src/edhosts/build.py:61
-#, python-brace-format
-msgid "found {n} records."
-msgstr "레코드 {n}개를 찾음."
-
-#: src/edhosts/editor.py:20
-msgid "no editor found (tried: kate, code)"
-msgstr "편집기를 찾지 못함(시도: kate, code)"
-
-#: src/edhosts/editor.py:25
-#, python-brace-format
-msgid "opening {editor} on {path}"
-msgstr "{editor}로 {path} 여는 중"
-
-#: src/edhosts/editor.py:33
-msgid "please edit hosts files and Ctrl-D to apply."
-msgstr "hosts 파일을 편집하고 Ctrl-D를 눌러 적용하세요."

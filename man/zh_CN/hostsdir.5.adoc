@@ -48,6 +48,26 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+当本机解析走 *dnsmasq* 且其加载 `/etc/hosts`（resolv.conf 的 nameserver
+为 loopback，且存在 dnsmasq、未设置 `no-hosts`），或设置
+`HOSTSDIR_ONE_NAME=1` / `HOSTSDIR_PLAIN_HOSTS=1` 时，*edhosts* 输出
+**无前导缩进** 的 hosts(5) 行。*dnsmasq* 要求地址从行首开始；glibc
+`nss_files` / musl 会跳过行首空白。同时会把多别名拆成一行一个名字：
+
+----
+1.2.3.4 a b c
+----
+
+变为：
+
+----
+1.2.3.4 a
+1.2.3.4 b
+1.2.3.4 c
+----
+
+`HOSTSDIR_ONE_NAME=0` 可保留桌面版带缩进的排版。
+
 == Watch
 
 可选服务 *hostsdir-watch* 用 *inotifywait*(1)（或 *fsnotifywait*）监视

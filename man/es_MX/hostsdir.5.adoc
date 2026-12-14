@@ -48,6 +48,24 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+En OpenWrt y sistemas embebidos similares (o con
+`HOSTSDIR_ONE_NAME=1`), *edhosts* reescribe las líneas con varios alias
+para que haya un solo nombre por dirección:
+
+----
+1.2.3.4 a b c
+----
+
+pasa a:
+
+----
+1.2.3.4 a
+1.2.3.4 b
+1.2.3.4 c
+----
+
+`HOSTSDIR_ONE_NAME=0` conserva los alias incluso en OpenWrt.
+
 == Watch
 
 El servicio opcional *hostsdir-watch* vigila */etc/hosts.d* con

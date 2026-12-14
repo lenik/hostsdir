@@ -6,8 +6,8 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: hostsdir 0.5.0\n"
-"Report-Msgid-Bugs-To: hostsdir@bodz.net\n"
-"POT-Creation-Date: 2026-12-08 14:50+0800\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-14 22:52+0800\n"
 "PO-Revision-Date: 2026-12-08 14:50+0800\n"
 "Last-Translator: Automatically generated\n"
 "Language-Team: none\n"
@@ -16,6 +16,25 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/edhosts/build.py:39
+#, python-brace-format
+msgid "not a directory: {srcdir}"
+msgstr "Kein Verzeichnis: {srcdir}"
+
+#: src/edhosts/build.py:42
+#, python-brace-format
+msgid "compile {path} ..."
+msgstr "{path} wird kompiliert ..."
+
+#: src/edhosts/build.py:48
+msgid "plain hosts format (dnsmasq; no indent)"
+msgstr "einfaches hosts-Format (dnsmasq; ohne Einrückung)"
+
+#: src/edhosts/build.py:89
+#, python-brace-format
+msgid "found {n} records."
+msgstr "{n} Datensätze gefunden."
 
 #: src/edhosts/cli.py:27
 msgid "Usage: edhosts [OPTIONS] [--] [ENTRIES...]\n"
@@ -210,6 +229,19 @@ msgstr "Aufruf: edhosts -b/--build [SRCDIR]"
 msgid "internal: unknown mode {mode}"
 msgstr "Intern: unbekannter Modus {mode}"
 
+#: src/edhosts/editor.py:20
+msgid "no editor found (tried: kate, code)"
+msgstr "Kein Editor gefunden (versucht: kate, code)"
+
+#: src/edhosts/editor.py:25
+#, python-brace-format
+msgid "opening {editor} on {path}"
+msgstr "{path} wird mit {editor} geöffnet"
+
+#: src/edhosts/editor.py:33
+msgid "please edit hosts files and Ctrl-D to apply."
+msgstr "Bitte hosts-Dateien bearbeiten und mit Strg-D anwenden."
+
 #: src/edhosts/ops.py:32
 msgid "empty /PATTERN"
 msgstr "Leeres /PATTERN"
@@ -319,31 +351,3 @@ msgstr "{n} passende Einträge löschen/bereinigen?"
 #: src/edhosts/ops.py:303
 msgid "aborted"
 msgstr "Abgebrochen"
-
-#: src/edhosts/build.py:19
-#, python-brace-format
-msgid "not a directory: {srcdir}"
-msgstr "Kein Verzeichnis: {srcdir}"
-
-#: src/edhosts/build.py:22
-#, python-brace-format
-msgid "compile {path} ..."
-msgstr "{path} wird kompiliert ..."
-
-#: src/edhosts/build.py:61
-#, python-brace-format
-msgid "found {n} records."
-msgstr "{n} Datensätze gefunden."
-
-#: src/edhosts/editor.py:20
-msgid "no editor found (tried: kate, code)"
-msgstr "Kein Editor gefunden (versucht: kate, code)"
-
-#: src/edhosts/editor.py:25
-#, python-brace-format
-msgid "opening {editor} on {path}"
-msgstr "{path} wird mit {editor} geöffnet"
-
-#: src/edhosts/editor.py:33
-msgid "please edit hosts files and Ctrl-D to apply."
-msgstr "Bitte hosts-Dateien bearbeiten und mit Strg-D anwenden."

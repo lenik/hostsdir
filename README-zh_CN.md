@@ -11,3 +11,5 @@
 `/etc/hosts.d` 并自动重建 `a.out`（systemd 或 OpenWrt procd）；未安装则保持禁用。
 
 详见 `README.md`。
+
+若 resolv.conf 指向本机 DNS 且 dnsmasq 加载 `/etc/hosts`：编译 `a.out` 时输出无前导缩进行（dnsmasq 要求地址从行首开始），并可拆多别名；`HOSTSDIR_ONE_NAME=0` 关闭。

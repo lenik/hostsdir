@@ -48,6 +48,23 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+OpenWrt など組み込み向け（または `HOSTSDIR_ONE_NAME=1`）では、
+*edhosts* は複数エイリアス行を「アドレスごとに 1 名前」へ書き換えます:
+
+----
+1.2.3.4 a b c
+----
+
+↓
+
+----
+1.2.3.4 a
+1.2.3.4 b
+1.2.3.4 c
+----
+
+`HOSTSDIR_ONE_NAME=0` なら OpenWrt でも同行エイリアスを維持します。
+
 == Watch
 
 オプションの *hostsdir-watch* サービスは *inotifywait*(1)（または

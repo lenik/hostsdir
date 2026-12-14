@@ -48,6 +48,24 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+على OpenWrt والأنظمة المضمّنة المشابهة (أو مع
+`HOSTSDIR_ONE_NAME=1`) يعيد *edhosts* كتابة الأسطر متعددة الأسماء بحيث
+يكون لكل عنوان اسم واحد:
+
+----
+1.2.3.4 a b c
+----
+
+تصبح:
+
+----
+1.2.3.4 a
+1.2.3.4 b
+1.2.3.4 c
+----
+
+`HOSTSDIR_ONE_NAME=0` يبقي الأسماء المتعددة حتى على OpenWrt.
+
 == Watch
 
 تراقب الخدمة الاختيارية *hostsdir-watch* المجلد */etc/hosts.d* عبر

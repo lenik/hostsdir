@@ -48,6 +48,28 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+When the local resolver is *dnsmasq* loading `/etc/hosts` (resolv.conf
+nameserver is loopback and dnsmasq is present without `no-hosts`), or when
+`HOSTSDIR_ONE_NAME=1` / `HOSTSDIR_PLAIN_HOSTS=1`, *edhosts* writes a
+**plain** hosts(5) layout: record lines have **no leading indent**.
+*dnsmasq* requires the address at column 0; glibc/`nss_files` and musl
+skip leading blanks. Multi-alias lines are also split to one name per
+address:
+
+----
+1.2.3.4 a b c
+----
+
+becomes:
+
+----
+1.2.3.4 a
+1.2.3.4 b
+1.2.3.4 c
+----
+
+Set `HOSTSDIR_ONE_NAME=0` to keep the desktop indented layout.
+
 == Watch
 
 The optional *hostsdir-watch* service monitors */etc/hosts.d* with

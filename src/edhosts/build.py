@@ -10,7 +10,27 @@ from pathlib import Path
 
 from .i18n import _
 from .logutil import die, log1
+from .parse import tokenize_hosts_line
 from .paths import host_files
+from .platform import use_embedded_hosts_format
+
+
+def expand_one_name_lines(line: str) -> list[str]:
+    """Split ``ADDR a b c`` into one hostname per line; leave other lines as-is."""
+    tok = tokenize_hosts_line(line)
+    if tok is None:
+        return [line]
+    addr, names = tok
+    if len(names) <= 1:
+        return [line]
+    leading = line[: len(line) - len(line.lstrip())]
+    return [f"{leading}{addr}\t{name}" for name in names]
+
+
+def _emit_lines(line: str, *, one_name: bool) -> list[str]:
+    if one_name:
+        return expand_one_name_lines(line)
+    return [line]
 
 
 def build_a_out(srcdir: Path) -> None:
@@ -21,19 +41,27 @@ def build_a_out(srcdir: Path) -> None:
     out = srcdir / "a.out"
     log1(_("compile {path} ...").format(path=out))
 
+    # OpenWrt dnsmasq requires address at column 0 (no leading indent).
+    embedded = use_embedded_hosts_format()
+    line_prefix = "" if embedded else "    "
+    if embedded:
+        log1(_("plain hosts format (dnsmasq; no indent)"))
+
     chunks: list[str] = []
     local = srcdir / "hosts.local"
     if local.is_file():
         chunks.append("# source: hosts.local\n")
         for line in local.read_text(encoding="utf-8", errors="replace").splitlines():
-            chunks.append(f"    {line}\n")
+            for out_line in _emit_lines(line, one_name=embedded):
+                chunks.append(f"{line_prefix}{out_line}\n")
         chunks.append("\n")
 
     for rel in host_files(srcdir):
         chunks.append(f"# source: {rel}\n")
         text = (srcdir / rel).read_text(encoding="utf-8", errors="replace")
         for line in text.splitlines():
-            chunks.append(f"    {line}\n")
+            for out_line in _emit_lines(line, one_name=embedded):
+                chunks.append(f"{line_prefix}{out_line}\n")
         chunks.append("\n")
 
     fd, tmp_name = tempfile.mkstemp(prefix="edhosts-", dir=str(srcdir))
