@@ -1,0 +1,31 @@
+#!/bin/sh
+# OpenWrt opkg postinst for hostsdir.
+[ -n "${IPKG_INSTROOT}" ] && exit 0
+
+if command -v edhosts >/dev/null 2>&1; then
+	edhosts -b /etc/hosts.d || true
+elif command -v make >/dev/null 2>&1; then
+	make -C /etc/hosts.d || true
+fi
+
+# Wire /etc/hosts → hosts.d/a.out once (keep prior file as backup).
+if [ ! -L /etc/hosts ]; then
+	if [ -e /etc/hosts ]; then
+		mv /etc/hosts /etc/hosts.pre-hostsdir
+	fi
+	ln -sf hosts.d/a.out /etc/hosts
+fi
+
+# Enable watch service only when an inotify waiter is available.
+if command -v inotifywait >/dev/null 2>&1 \
+	|| command -v fsnotifywait >/dev/null 2>&1; then
+	if [ -x /etc/init.d/hostsdir-watch ]; then
+		/etc/init.d/hostsdir-watch enable 2>/dev/null || true
+		/etc/init.d/hostsdir-watch start 2>/dev/null || true
+	fi
+else
+	logger -t hostsdir -p daemon.notice \
+		"inotifywait not found; hostsdir-watch left disabled" 2>/dev/null || true
+fi
+
+exit 0

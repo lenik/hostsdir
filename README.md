@@ -21,6 +21,13 @@ DESTDIR=/tmp/stage meson install -C build
 
 `edhosts` is a Python 3 CLI (`src/edhosts/` package + `src/edhosts.py.in` launcher).
 
+### Watch service
+
+`hostsdir-watch` (`/usr/libexec/hostsdir-watch`) uses `inotifywait` /
+`fsnotifywait` to rebuild `/etc/hosts.d/a.out` when fragments change.
+Package postinst enables it only when a waiter is on `PATH`
+(systemd unit, or OpenWrt `/etc/init.d/hostsdir-watch`).
+
 ## Editor support
 
 | Editor | Path |

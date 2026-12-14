@@ -1,3 +1,13 @@
+hostsdir (0.5.1) unstable; urgency=medium
+
+  * Fix gettext localedir under conda/venv so installed catalogs load.
+  * Pin edhosts launcher to /usr/bin/python3 (avoid env python3 prefix).
+  * Add OpenWrt opkg packaging under packaging/openwrt (ipk + deploy).
+  * Add hostsdir-watch (inotify) to auto-rebuild a.out; enable only when
+    inotifywait/fsnotifywait is available (systemd + OpenWrt procd).
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Mon, 14 Dec 2026 22:19:35 +0800
+
 hostsdir (0.5.0) unstable; urgency=medium
 
   * Add gettext i18n for Tier I (L1) locales with po/ and meson

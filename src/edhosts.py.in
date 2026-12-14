@@ -1,7 +1,9 @@
-#!/usr/bin/env python3
+#!/usr/bin/python3
 # Copyright (C) 2026 Lenik <hostsdir@bodz.net>
 # SPDX-License-Identifier: AGPL-3.0-or-later
 # Meson substitutes @VERSION@. Package modules live under share/hostsdir/edhosts.
+# Use /usr/bin/python3 (not env) so gettext's default localedir stays under /usr
+# when conda/venv shadows python3 on PATH — see edhosts.i18n.init_i18n.
 
 from __future__ import annotations
 

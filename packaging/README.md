@@ -15,6 +15,7 @@ Remote builds (`.config/hosts.d/<packaging>.build-host`) are orchestrated by
 | macOS    | macos/    | `make -C packaging/macos` |
 | Arch     | arch/     | `make -C packaging/arch` |
 | FreeBSD  | freebsd/  | `make -C packaging/freebsd` |
+| OpenWrt  | openwrt/  | `make -C packaging/openwrt` (deploy: `make … deploy HOST=ban1`) |
 
 Win32 artifacts:
 

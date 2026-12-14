@@ -1,0 +1,22 @@
+#!/bin/sh
+set -e
+
+hostsdir_watch_available() {
+	command -v inotifywait >/dev/null 2>&1 \
+		|| command -v fsnotifywait >/dev/null 2>&1
+}
+
+case "$1" in
+configure)
+	if hostsdir_watch_available; then
+		if command -v systemctl >/dev/null 2>&1; then
+			systemctl enable hostsdir-watch.service >/dev/null 2>&1 || true
+			systemctl start hostsdir-watch.service >/dev/null 2>&1 || true
+		fi
+	fi
+	;;
+esac
+
+#DEBHELPER#
+
+exit 0

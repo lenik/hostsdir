@@ -48,6 +48,21 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+== Watch
+
+تراقب الخدمة الاختيارية *hostsdir-watch* المجلد */etc/hosts.d* عبر
+*inotifywait*(1) (أو *fsnotifywait*) وتعيد بناء *a.out* بعد تغيير
+المقاطع. يُفعَّل التغليف الخدمة فقط عند توفر أداة انتظار inotify
+(`inotify-tools` على Debian؛ الحزمة `inotifywait` على OpenWrt).
+
+----
+# systemd
+systemctl status hostsdir-watch
+
+# OpenWrt procd
+/etc/init.d/hostsdir-watch status
+----
+
 == Author
 
 كتبه {project-author} <{project-email}>.

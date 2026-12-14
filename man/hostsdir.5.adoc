@@ -48,6 +48,21 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+== Watch
+
+The optional *hostsdir-watch* service monitors */etc/hosts.d* with
+*inotifywait*(1) (or *fsnotifywait*) and rebuilds *a.out* after fragment
+changes. Packaging enables the service only when an inotify waiter is
+installed (`inotify-tools` on Debian; package `inotifywait` on OpenWrt).
+
+----
+# systemd
+systemctl status hostsdir-watch
+
+# OpenWrt procd
+/etc/init.d/hostsdir-watch status
+----
+
 == Author
 
 Written by {project-author} <{project-email}>.

@@ -6,3 +6,6 @@
 # Autotools leftovers must not run after Meson conversion.
 override_dh_autoreconf:
 
+# Enable/start only from postinst when inotifywait is present.
+override_dh_installsystemd:
+	dh_installsystemd --name=hostsdir-watch --no-enable --no-start

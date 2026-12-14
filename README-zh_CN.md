@@ -7,4 +7,7 @@
 
 手册页提供多语言译本（`man/<locale>/`）。编辑器语法：Vim / Emacs / GtkSourceView / VS Code（`editors/vscode` VSIX）。
 
+可选服务 `hostsdir-watch`：在已安装 `inotifywait`/`fsnotifywait` 时监视
+`/etc/hosts.d` 并自动重建 `a.out`（systemd 或 OpenWrt procd）；未安装则保持禁用。
+
 详见 `README.md`。

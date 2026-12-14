@@ -25,12 +25,14 @@ BuildRequires:  gettext
 
 Requires:       python3
 Requires:       make
+Recommends:     inotify-tools
 
 %description
 hostsdir keeps /etc/hosts mappings as small fragments under /etc/hosts.d,
 compiled into a single a.out via make. The edhosts tool (Python 3) adds,
 updates, deletes, and lists entries, with AsciiDoc man pages and bash
-completion.
+completion. Optional hostsdir-watch rebuilds a.out on fragment changes
+when inotifywait is installed.
 
 %prep
 %setup -q -n hostsdir-%{srcversion}
@@ -51,6 +53,8 @@ meson install -C build --destdir=%{buildroot}
 
 %files
 %{_bindir}/edhosts
+%{_libexecdir}/hostsdir-watch
+%{_prefix}/lib/systemd/system/hostsdir-watch.service
 %{_datadir}/hostsdir/
 %{_datadir}/bash-completion/completions/edhosts
 %{_mandir}/man1/edhosts.1*

@@ -48,6 +48,21 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+== Watch
+
+可选服务 *hostsdir-watch* 用 *inotifywait*(1)（或 *fsnotifywait*）监视
+*/etc/hosts.d*，在片段变更后重建 *a.out*。仅当系统上已安装 inotify
+等待工具时，包装脚本才会启用该服务（Debian 的 `inotify-tools`；OpenWrt
+的 `inotifywait`）。
+
+----
+# systemd
+systemctl status hostsdir-watch
+
+# OpenWrt procd
+/etc/init.d/hostsdir-watch status
+----
+
 == Author
 
 由 {project-author} <{project-email}> 编写。

@@ -48,6 +48,21 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+== Watch
+
+オプションの *hostsdir-watch* サービスは *inotifywait*(1)（または
+*fsnotifywait*）で */etc/hosts.d* を監視し、断片の変更後に *a.out* を
+再構築します。パッケージは inotify 待機ツールがある場合にのみサービスを
+有効化します（Debian では `inotify-tools`、OpenWrt では `inotifywait`）。
+
+----
+# systemd
+systemctl status hostsdir-watch
+
+# OpenWrt procd
+/etc/init.d/hostsdir-watch status
+----
+
 == Author
 
 {project-author} <{project-email}> が作成。

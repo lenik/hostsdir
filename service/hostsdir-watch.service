@@ -1,0 +1,15 @@
+[Unit]
+Description=Auto-rebuild hosts.d a.out on fragment changes
+Documentation=man:hostsdir(5) man:edhosts(1)
+After=local-fs.target
+ConditionPathIsDirectory=/etc/hosts.d
+
+[Service]
+Type=simple
+Environment=EDHOSTS_DIR=/etc/hosts.d
+ExecStart=/usr/libexec/hostsdir-watch
+Restart=on-failure
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target

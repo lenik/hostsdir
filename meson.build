@@ -30,10 +30,12 @@ fs = import('fs')
 
 prefix = get_option('prefix')
 bindir = prefix / get_option('bindir')
+libexecdir = prefix / get_option('libexecdir')
 datadir = prefix / get_option('datadir')
 mandir = prefix / get_option('mandir')
 pkgdocdir = datadir / 'doc' / meson.project_name()
 localedir = prefix / get_option('localedir')
+systemdsystemunitdir = prefix / 'lib' / 'systemd' / 'system'
 
 subdir('po')
 
@@ -92,6 +94,17 @@ install_data(
     'edhosts.bash',
     install_dir: datadir / 'bash-completion' / 'completions',
     rename: 'edhosts',
+)
+
+# Optional inotify watch daemon (enabled at package postinst when tools exist).
+install_data(
+    'service/hostsdir-watch',
+    install_dir: libexecdir,
+    install_mode: 'rwxr-xr-x',
+)
+install_data(
+    'service/hostsdir-watch.service',
+    install_dir: systemdsystemunitdir,
 )
 
 # Samples → /etc/hosts.d (DESTDIR-aware): example/ + hosts.local + Makefile

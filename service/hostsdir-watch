@@ -1,0 +1,88 @@
+#!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# Rebuild /etc/hosts.d/a.out when fragment files change (inotifywait/fsnotifywait).
+# Intentionally avoids `set -e`: inotifywait uses exit 2 for --timeout.
+
+HOSTSDIR="${EDHOSTS_DIR:-/etc/hosts.d}"
+DEBOUNCE_SEC="${HOSTSDIR_WATCH_DEBOUNCE:-1}"
+
+find_waiter() {
+	for cmd in inotifywait fsnotifywait; do
+		if command -v "$cmd" >/dev/null 2>&1; then
+			printf '%s\n' "$cmd"
+			return 0
+		fi
+	done
+	return 1
+}
+
+log() {
+	msg=$1
+	if command -v logger >/dev/null 2>&1; then
+		logger -t hostsdir-watch -p daemon.info "$msg" 2>/dev/null || true
+	fi
+	printf '%s\n' "hostsdir-watch: $msg" >&2
+}
+
+rebuild() {
+	if command -v edhosts >/dev/null 2>&1; then
+		edhosts -b "$HOSTSDIR" || {
+			log "edhosts -b failed"
+			return 1
+		}
+	elif command -v make >/dev/null 2>&1; then
+		make -C "$HOSTSDIR" || {
+			log "make -C $HOSTSDIR failed"
+			return 1
+		}
+	else
+		log "neither edhosts nor make available"
+		return 1
+	fi
+}
+
+# Run waiter. Optional $1 = timeout seconds (debounce drain).
+# Returns 0 on event, 2 on timeout, other on error.
+wait_event() {
+	timeout_args=
+	if [ -n "${1:-}" ]; then
+		timeout_args="-t $1"
+	fi
+	# Exclude compiled a.out and edhosts mkstemp files to avoid rebuild loops.
+	# shellcheck disable=SC2086
+	"$WAIT" -qq -r \
+		@"$HOSTSDIR/a.out" \
+		--exclude '(/|^)a\.out$' \
+		--exclude 'edhosts-' \
+		-e modify,create,delete,move,close_write \
+		$timeout_args \
+		"$HOSTSDIR"
+}
+
+WAIT=$(find_waiter) || {
+	log "inotifywait/fsnotifywait not found; refusing to start"
+	exit 1
+}
+
+if [ ! -d "$HOSTSDIR" ]; then
+	log "missing directory $HOSTSDIR"
+	exit 1
+fi
+
+rebuild || true
+log "watching $HOSTSDIR with $WAIT (debounce ${DEBOUNCE_SEC}s)"
+
+while true; do
+	wait_event
+	st=$?
+	if [ "$st" -ne 0 ]; then
+		log "watcher exited with status $st; retrying in 2s"
+		sleep 2
+		continue
+	fi
+	# Drain bursts of writes (editors often emit several events).
+	while wait_event "$DEBOUNCE_SEC"; do
+		:
+	done
+	rebuild || true
+done

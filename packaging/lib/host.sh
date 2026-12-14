@@ -231,6 +231,10 @@ can_local() {
         rpm)
             command -v rpmbuild >/dev/null 2>&1
             ;;
+        openwrt)
+            # Arch:all Python package — build anywhere meson + python3 exist.
+            command -v meson >/dev/null 2>&1 && command -v python3 >/dev/null 2>&1
+            ;;
         win32)
             can_local mingw || can_local innosetup || can_local wix
             ;;

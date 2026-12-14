@@ -48,6 +48,22 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
+== Watch
+
+Le service optionnel *hostsdir-watch* surveille */etc/hosts.d* avec
+*inotifywait*(1) (ou *fsnotifywait*) et reconstruit *a.out* après
+modification des fragments. L'empaquetage n'active le service que si un
+outil d'attente inotify est installé (`inotify-tools` sous Debian ;
+paquet `inotifywait` sous OpenWrt).
+
+----
+# systemd
+systemctl status hostsdir-watch
+
+# OpenWrt procd
+/etc/init.d/hostsdir-watch status
+----
+
 == Author
 
 Écrit par {project-author} <{project-email}>.

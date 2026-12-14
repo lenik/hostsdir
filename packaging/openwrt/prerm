@@ -1,0 +1,10 @@
+#!/bin/sh
+# OpenWrt opkg prerm for hostsdir.
+[ -n "${IPKG_INSTROOT}" ] && exit 0
+
+if [ -x /etc/init.d/hostsdir-watch ]; then
+	/etc/init.d/hostsdir-watch stop 2>/dev/null || true
+	/etc/init.d/hostsdir-watch disable 2>/dev/null || true
+fi
+
+exit 0
