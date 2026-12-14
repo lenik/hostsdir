@@ -1,7 +1,7 @@
-# Build Debian/RPM/MinGW/UCRT packages for each supported distro×arch on
-# release, attach zips to the GitHub Release, and optionally publish to the
+# Build Debian/RPM/MinGW/UCRT/OpenWrt packages for each supported distro×arch
+# on release, attach zips to the GitHub Release, and optionally publish to the
 # private apt/yum/nuget repos (s1). Deb/RPM use ubuntu-latest + Docker;
-# MinGW/UCRT use windows runners.
+# MinGW/UCRT use windows runners; OpenWrt builds an arch:all .ipk on ubuntu.
 #
 # Optional peer package deps (install-only, never nested-build):
 #   create scripts/ci/deps.conf with one "owner/repo" per line (e.g. lenik/bas-c).
@@ -28,6 +28,7 @@ concurrency:
   group: release-packages-${{ github.event.release.tag_name || github.ref }}
   cancel-in-progress: false
 
+
 jobs:
   matrix:
     runs-on: ubuntu-latest
@@ -36,8 +37,36 @@ jobs:
       rpm: ${{ steps.gen.outputs.rpm }}
       mingw: ${{ steps.gen.outputs.mingw }}
       ucrt: ${{ steps.gen.outputs.ucrt }}
+      openwrt: ${{ steps.gen.outputs.openwrt }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+      - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            scripts/ci
+            install_templates.py
+          sparse-checkout-cone-mode: false
+          path: _ci_scripts
+      - name: Apply CI script overlay
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ -d _ci_scripts/scripts/ci ]; then
+            cp -a _ci_scripts/scripts/ci/. scripts/ci/
+            chmod +x scripts/ci/*.sh scripts/ci/pack-nuget.py || true
+          fi
+          if [ -f _ci_scripts/install_templates.py ]; then
+            cp -a _ci_scripts/install_templates.py install_templates.py
+          fi
       - id: gen
         run: |
           chmod +x scripts/ci/*.sh
@@ -54,6 +83,9 @@ jobs:
             echo "ucrt<<EOF"
             ./scripts/ci/matrix-from-json.sh ucrt
             echo "EOF"
+            echo "openwrt<<EOF"
+            ./scripts/ci/matrix-from-json.sh openwrt
+            echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
   deb:
@@ -64,6 +96,33 @@ jobs:
       matrix: ${{ fromJSON(needs.matrix.outputs.deb) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+      - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            scripts/ci
+            install_templates.py
+          sparse-checkout-cone-mode: false
+          path: _ci_scripts
+      - name: Apply CI script overlay
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ -d _ci_scripts/scripts/ci ]; then
+            cp -a _ci_scripts/scripts/ci/. scripts/ci/
+            chmod +x scripts/ci/*.sh scripts/ci/pack-nuget.py || true
+          fi
+          if [ -f _ci_scripts/install_templates.py ]; then
+            cp -a _ci_scripts/install_templates.py install_templates.py
+          fi
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - name: Install tools
@@ -111,9 +170,13 @@ jobs:
             TAG=$(gh release list -L 1 --json tagName -q '.[0].tagName')
           fi
           test -n "$TAG"
-          gh release upload "$TAG" \
-            "dist/debian-${{ matrix.release }}-${{ matrix.arch }}"/*.zip \
-            --clobber
+          shopt -s nullglob
+          files=( "dist/debian-${{ matrix.release }}-${{ matrix.arch }}"/*.zip )
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "upload: no artifacts — skip"
+            exit 0
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber
 
   rpm:
     needs: matrix
@@ -123,6 +186,33 @@ jobs:
       matrix: ${{ fromJSON(needs.matrix.outputs.rpm) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+      - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            scripts/ci
+            install_templates.py
+          sparse-checkout-cone-mode: false
+          path: _ci_scripts
+      - name: Apply CI script overlay
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ -d _ci_scripts/scripts/ci ]; then
+            cp -a _ci_scripts/scripts/ci/. scripts/ci/
+            chmod +x scripts/ci/*.sh scripts/ci/pack-nuget.py || true
+          fi
+          if [ -f _ci_scripts/install_templates.py ]; then
+            cp -a _ci_scripts/install_templates.py install_templates.py
+          fi
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
       - name: Install tools
@@ -162,9 +252,13 @@ jobs:
             TAG=$(gh release list -L 1 --json tagName -q '.[0].tagName')
           fi
           test -n "$TAG"
-          gh release upload "$TAG" \
-            "dist/el-${{ matrix.release }}-${{ matrix.arch }}"/*.zip \
-            --clobber
+          shopt -s nullglob
+          files=( "dist/el-${{ matrix.release }}-${{ matrix.arch }}"/*.zip )
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "upload: no artifacts — skip"
+            exit 0
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber
 
   mingw:
     needs: matrix
@@ -177,6 +271,33 @@ jobs:
         shell: msys2 {0}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+      - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            scripts/ci
+            install_templates.py
+          sparse-checkout-cone-mode: false
+          path: _ci_scripts
+      - name: Apply CI script overlay
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ -d _ci_scripts/scripts/ci ]; then
+            cp -a _ci_scripts/scripts/ci/. scripts/ci/
+            chmod +x scripts/ci/*.sh scripts/ci/pack-nuget.py || true
+          fi
+          if [ -f _ci_scripts/install_templates.py ]; then
+            cp -a _ci_scripts/install_templates.py install_templates.py
+          fi
       - uses: msys2/setup-msys2@v2
         with:
           msystem: ${{ matrix.msystem }}
@@ -192,7 +313,10 @@ jobs:
             mingw-w64-x86_64-zlib
             mingw-w64-x86_64-icu
             mingw-w64-x86_64-gettext
-            python
+            mingw-w64-x86_64-python
+            mingw-w64-x86_64-python-setuptools
+            ruby
+            rubygems
             zip
             make
             tar
@@ -210,19 +334,50 @@ jobs:
             TAG=$(gh release list -L 1 --json tagName -q '.[0].tagName')
           fi
           test -n "$TAG"
-          gh release upload "$TAG" \
-            "dist/mingw-${{ matrix.arch }}"/*.zip \
-            "dist/mingw-${{ matrix.arch }}"/*.nupkg \
-            --clobber
+          shopt -s nullglob
+          files=( "dist/mingw-${{ matrix.arch }}"/*.zip "dist/mingw-${{ matrix.arch }}"/*.nupkg )
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "upload: no artifacts — skip"
+            exit 0
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber
 
   ucrt:
     needs: matrix
+    if: needs.matrix.outputs.ucrt != '{"include":[]}'
     runs-on: ${{ matrix.runner }}
     strategy:
       fail-fast: false
       matrix: ${{ fromJSON(needs.matrix.outputs.ucrt) }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+      - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            scripts/ci
+            install_templates.py
+          sparse-checkout-cone-mode: false
+          path: _ci_scripts
+      - name: Apply CI script overlay
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ -d _ci_scripts/scripts/ci ]; then
+            cp -a _ci_scripts/scripts/ci/. scripts/ci/
+            chmod +x scripts/ci/*.sh scripts/ci/pack-nuget.py || true
+          fi
+          if [ -f _ci_scripts/install_templates.py ]; then
+            cp -a _ci_scripts/install_templates.py install_templates.py
+          fi
       - uses: ilammy/msvc-dev-cmd@v1
         with:
           arch: ${{ matrix.arch }}
@@ -246,17 +401,108 @@ jobs:
             TAG=$(gh release list -L 1 --json tagName -q '.[0].tagName')
           fi
           test -n "$TAG"
-          gh release upload "$TAG" \
-            "dist/ucrt-${{ matrix.arch }}"/*.zip \
-            "dist/ucrt-${{ matrix.arch }}"/*.nupkg \
-            --clobber
+          shopt -s nullglob
+          files=( "dist/ucrt-${{ matrix.arch }}"/*.zip "dist/ucrt-${{ matrix.arch }}"/*.nupkg )
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "upload: no artifacts — skip"
+            exit 0
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber
+
+  openwrt:
+    needs: matrix
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix: ${{ fromJSON(needs.matrix.outputs.openwrt) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+      - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            scripts/ci
+            install_templates.py
+          sparse-checkout-cone-mode: false
+          path: _ci_scripts
+      - name: Apply CI script overlay
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ -d _ci_scripts/scripts/ci ]; then
+            cp -a _ci_scripts/scripts/ci/. scripts/ci/
+            chmod +x scripts/ci/*.sh scripts/ci/pack-nuget.py || true
+          fi
+          if [ -f _ci_scripts/install_templates.py ]; then
+            cp -a _ci_scripts/install_templates.py install_templates.py
+          fi
+      - name: Install tools
+        run: |
+          sudo apt-get update -qq
+          sudo DEBIAN_FRONTEND=noninteractive apt-get install -y -qq \
+            meson ninja-build asciidoctor gettext python3 dpkg-dev zip make
+      - name: Build openwrt ipk
+        run: |
+          chmod +x scripts/ci/*.sh
+          ./scripts/ci/build-openwrt.sh "dist/openwrt-${{ matrix.arch }}"
+      - name: Upload to GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          TAG="${{ github.event.release.tag_name || inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release list -L 1 --json tagName -q '.[0].tagName')
+          fi
+          test -n "$TAG"
+          shopt -s nullglob
+          files=( "dist/openwrt-${{ matrix.arch }}"/*.zip "dist/openwrt-${{ matrix.arch }}"/*.ipk )
+          if [ "${#files[@]}" -eq 0 ]; then
+            echo "upload: no artifacts — skip"
+            exit 0
+          fi
+          gh release upload "$TAG" "${files[@]}" --clobber
 
   publish-private:
-    needs: [deb, rpm, mingw, ucrt]
-    if: always() && !cancelled() && (contains(fromJSON('["success","failure"]'), needs.deb.result) || contains(fromJSON('["success","failure"]'), needs.rpm.result) || contains(fromJSON('["success","failure"]'), needs.mingw.result) || contains(fromJSON('["success","failure"]'), needs.ucrt.result))
+    needs: [deb, rpm, mingw, ucrt, openwrt]
+    if: always() && !cancelled() && (contains(fromJSON('["success","failure"]'), needs.deb.result) || contains(fromJSON('["success","failure"]'), needs.rpm.result) || contains(fromJSON('["success","failure"]'), needs.mingw.result) || contains(fromJSON('["success","failure"]'), needs.ucrt.result) || contains(fromJSON('["success","failure"]'), needs.openwrt.result))
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # Package the release tag (or dispatch input); fall back to workflow ref.
+          ref: ${{ github.event.release.tag_name || inputs.tag || github.ref }}
+      - name: Overlay CI scripts from workflow commit
+        # Tag trees may predate script fixes; always refresh scripts/ci from the
+        # commit that carries this workflow YAML (github.sha).
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          sparse-checkout: |
+            scripts/ci
+            install_templates.py
+          sparse-checkout-cone-mode: false
+          path: _ci_scripts
+      - name: Apply CI script overlay
+        if: ${{ github.event.release.tag_name || inputs.tag }}
+        shell: bash
+        working-directory: ${{ github.workspace }}
+        run: |
+          if [ -d _ci_scripts/scripts/ci ]; then
+            cp -a _ci_scripts/scripts/ci/. scripts/ci/
+            chmod +x scripts/ci/*.sh scripts/ci/pack-nuget.py || true
+          fi
+          if [ -f _ci_scripts/install_templates.py ]; then
+            cp -a _ci_scripts/install_templates.py install_templates.py
+          fi
       - name: Download release assets for private publish
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
@@ -268,6 +514,16 @@ jobs:
           mkdir -p dist
           gh release download "$TAG" -D dist -p '*.zip' || true
           gh release download "$TAG" -D dist -p '*.nupkg' || true
+      - name: Verify matrix packages on release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          chmod +x scripts/ci/verify-release-assets.sh
+          TAG="${{ github.event.release.tag_name || inputs.tag }}"
+          if [ -z "$TAG" ]; then
+            TAG=$(gh release list -L 1 --json tagName -q '.[0].tagName')
+          fi
+          ./scripts/ci/verify-release-assets.sh "$TAG"
       - name: Publish to private repos
         env:
           S1_HOST: ${{ secrets.S1_HOST }}

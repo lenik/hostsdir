@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Emit a GitHub Actions matrix JSON from scripts/ci/matrix.json
-# Usage: matrix-from-json.sh deb|rpm|mingw|ucrt
+# Usage: matrix-from-json.sh deb|rpm|mingw|ucrt|openwrt
 set -euo pipefail
 KIND=${1:?kind}
 ROOT=$(cd "$(dirname "$0")/../.." && pwd)

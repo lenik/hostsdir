@@ -57,5 +57,8 @@
   "ucrt": [
     {"family": "ucrt", "release": "ucrt", "arch": "x64",   "runner": "windows-latest", "rid": "win-x64"},
     {"family": "ucrt", "release": "ucrt", "arch": "arm64", "runner": "windows-11-arm", "rid": "win-arm64"}
+  ],
+  "openwrt": [
+    {"family": "openwrt", "release": "all", "arch": "all", "runner": "ubuntu-latest"}
   ]
 }

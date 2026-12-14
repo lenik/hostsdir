@@ -1,3 +1,12 @@
+hostsdir (0.5.2) unstable; urgency=medium
+
+  * Wire OpenWrt .ipk into release-packages CI (matrix + build-
+    openwrt.sh).
+  * Sync release-packages workflow with zephyr CI overlay (tag
+    checkout).
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Mon, 14 Dec 2026 22:25:38 +0800
+
 hostsdir (0.5.1) unstable; urgency=medium
 
   * Fix gettext localedir under conda/venv so installed catalogs load.
