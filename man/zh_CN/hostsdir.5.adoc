@@ -48,11 +48,11 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
-当本机解析走 *dnsmasq* 且其加载 `/etc/hosts`（resolv.conf 的 nameserver
-为 loopback，且存在 dnsmasq、未设置 `no-hosts`），或设置
+当 *dnsmasq* 正在运行且加载 `/etc/hosts`（未设置 `no-hosts`），或设置
 `HOSTSDIR_ONE_NAME=1` / `HOSTSDIR_PLAIN_HOSTS=1` 时，*edhosts* 输出
 **无前导缩进** 的 hosts(5) 行。*dnsmasq* 要求地址从行首开始；glibc
-`nss_files` / musl 会跳过行首空白。同时会把多别名拆成一行一个名字：
+`nss_files` / musl 会跳过行首空白。判定**不**看 resolv.conf（其中的上游
+DNS 与 dnsmasq 是否消费 hosts 无关）。同时会把多别名拆成一行一个名字：
 
 ----
 1.2.3.4 a b c

@@ -1,3 +1,10 @@
+hostsdir (0.5.3) unstable; urgency=medium
+
+  * Detect plain hosts via running dnsmasq loading /etc/hosts; ignore
+    resolv.conf.
+
+ -- Lenik (谢继雷) <lenik@bodz.net>  Tue, 15 Dec 2026 21:16:43 +0800
+
 hostsdir (0.5.2) unstable; urgency=medium
 
   * Wire OpenWrt .ipk into release-packages CI (matrix + build-openwrt.sh).

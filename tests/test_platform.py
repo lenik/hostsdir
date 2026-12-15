@@ -4,22 +4,10 @@
 from __future__ import annotations
 
 import os
-import tempfile
 import unittest
-from pathlib import Path
 from unittest import mock
 
 from edhosts import platform as plat
-
-
-class ResolvTests(unittest.TestCase):
-    def test_loopback_nameserver(self) -> None:
-        with tempfile.TemporaryDirectory() as tmp:
-            resolv = Path(tmp) / "resolv.conf"
-            resolv.write_text("search lan\nnameserver 127.0.0.1\n", encoding="utf-8")
-            self.assertTrue(plat.resolv_uses_loopback_nameserver(resolv))
-            resolv.write_text("nameserver 1.1.1.1\n", encoding="utf-8")
-            self.assertFalse(plat.resolv_uses_loopback_nameserver(resolv))
 
 
 class DnsmasqConfTests(unittest.TestCase):
@@ -36,27 +24,25 @@ class UseEmbeddedFormatTests(unittest.TestCase):
         with mock.patch.dict(os.environ, {"HOSTSDIR_PLAIN_HOSTS": "0"}):
             self.assertFalse(plat.use_embedded_hosts_format())
 
-    def test_detects_dnsmasq_loopback_not_os_name(self) -> None:
+    def test_detects_running_dnsmasq_loading_hosts(self) -> None:
         with mock.patch.dict(os.environ, {}, clear=False):
             for k in ("HOSTSDIR_PLAIN_HOSTS", "HOSTSDIR_ONE_NAME", "EDHOSTS_ONE_NAME"):
                 os.environ.pop(k, None)
             with (
-                mock.patch.object(plat, "resolv_uses_loopback_nameserver", return_value=True),
-                mock.patch.object(plat, "dnsmasq_available", return_value=True),
+                mock.patch.object(plat, "dnsmasq_running", return_value=True),
                 mock.patch.object(plat, "dnsmasq_loads_etc_hosts", return_value=True),
             ):
                 self.assertTrue(plat.use_embedded_hosts_format())
             with (
-                mock.patch.object(plat, "resolv_uses_loopback_nameserver", return_value=True),
-                mock.patch.object(plat, "dnsmasq_available", return_value=True),
+                mock.patch.object(plat, "dnsmasq_running", return_value=True),
                 mock.patch.object(plat, "dnsmasq_loads_etc_hosts", return_value=False),
             ):
                 self.assertFalse(plat.use_embedded_hosts_format())
             with (
-                mock.patch.object(plat, "resolv_uses_loopback_nameserver", return_value=False),
-                mock.patch.object(plat, "dnsmasq_available", return_value=True),
+                mock.patch.object(plat, "dnsmasq_running", return_value=False),
                 mock.patch.object(plat, "dnsmasq_loads_etc_hosts", return_value=True),
             ):
+                # Package present / conf says load hosts, but not in use.
                 self.assertFalse(plat.use_embedded_hosts_format())
 
 

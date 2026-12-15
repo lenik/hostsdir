@@ -48,13 +48,13 @@ edhosts -b /etc/hosts.d
 make -C /etc/hosts.d
 ----
 
-When the local resolver is *dnsmasq* loading `/etc/hosts` (resolv.conf
-nameserver is loopback and dnsmasq is present without `no-hosts`), or when
+When *dnsmasq* is running and loads `/etc/hosts` (no `no-hosts`), or when
 `HOSTSDIR_ONE_NAME=1` / `HOSTSDIR_PLAIN_HOSTS=1`, *edhosts* writes a
 **plain** hosts(5) layout: record lines have **no leading indent**.
 *dnsmasq* requires the address at column 0; glibc/`nss_files` and musl
-skip leading blanks. Multi-alias lines are also split to one name per
-address:
+skip leading blanks. Detection does **not** use resolv.conf (upstream
+nameservers there are unrelated to whether dnsmasq consumes hosts).
+Multi-alias lines are also split to one name per address:
 
 ----
 1.2.3.4 a b c

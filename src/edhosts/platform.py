@@ -7,9 +7,6 @@ import os
 import re
 from pathlib import Path
 
-_LOCAL_NS = frozenset({"127.0.0.1", "::1", "0.0.0.0", "::"})
-
-
 def _env_bool(name: str) -> bool | None:
     raw = os.environ.get(name)
     if raw is None:
@@ -27,23 +24,6 @@ def _read_text(path: Path) -> str:
         return path.read_text(encoding="utf-8", errors="replace")
     except OSError:
         return ""
-
-
-def resolv_uses_loopback_nameserver(
-    resolv_path: Path | None = None,
-) -> bool:
-    """True if /etc/resolv.conf (or *resolv_path*) points at loopback DNS."""
-    path = resolv_path or Path("/etc/resolv.conf")
-    for line in _read_text(path).splitlines():
-        s = line.strip()
-        if not s or s.startswith("#"):
-            continue
-        parts = s.split()
-        if len(parts) >= 2 and parts[0].lower() == "nameserver":
-            ns = parts[1].split("%", 1)[0]  # drop zone id on link-local
-            if ns in _LOCAL_NS:
-                return True
-    return False
 
 
 def _dnsmasq_conf_paths() -> list[Path]:
@@ -94,6 +74,41 @@ def dnsmasq_available() -> bool:
     return bool(_dnsmasq_conf_paths())
 
 
+def dnsmasq_running() -> bool:
+    """True if a dnsmasq process is currently running.
+
+    Inspects ``/proc/*/cmdline`` (works under OpenWrt ujail wrappers that
+    still exec ``dnsmasq``). Independent of resolv.conf, which is a client
+    runtime choice and may point at upstream DNS while dnsmasq still serves
+    LAN clients from ``/etc/hosts``.
+    """
+    proc = Path("/proc")
+    if not proc.is_dir():
+        return False
+    try:
+        entries = list(proc.iterdir())
+    except OSError:
+        return False
+    for entry in entries:
+        name = entry.name
+        if not name.isdigit():
+            continue
+        try:
+            cmdline = (entry / "cmdline").read_bytes()
+        except OSError:
+            continue
+        if not cmdline:
+            continue
+        # argv0 may be a path; also match later args (rare wrappers).
+        for part in cmdline.split(b"\0"):
+            if not part:
+                continue
+            token = part.decode("utf-8", "replace")
+            if Path(token).name == "dnsmasq":
+                return True
+    return False
+
+
 def dnsmasq_loads_etc_hosts() -> bool:
     """True when dnsmasq is configured to read /etc/hosts (default)."""
     confs = _dnsmasq_conf_paths()
@@ -108,10 +123,8 @@ def dnsmasq_loads_etc_hosts() -> bool:
 
 
 def needs_plain_hosts_for_dnsmasq() -> bool:
-    """dnsmasq is the loopback resolver and loads /etc/hosts strictly."""
-    if not resolv_uses_loopback_nameserver():
-        return False
-    if not dnsmasq_available():
+    """dnsmasq is in use and loads /etc/hosts (column-0 required)."""
+    if not dnsmasq_running():
         return False
     return dnsmasq_loads_etc_hosts()
 
@@ -119,13 +132,14 @@ def needs_plain_hosts_for_dnsmasq() -> bool:
 def use_embedded_hosts_format() -> bool:
     """Whether compiled hosts must use a column-0 / plain hosts(5) layout.
 
-    Detect the *strict consumer*, not the distro name:
+    Detect the *strict consumer*, not the distro name and not resolv.conf:
 
     - glibc ``nss_files`` / musl ``getaddrinfo``: skip leading blanks
     - **dnsmasq**: requires the address at column 0 when loading ``/etc/hosts``
 
-    So plain format is used when resolv.conf points at loopback DNS **and**
-    dnsmasq is present and still loading ``/etc/hosts`` (no ``no-hosts``).
+    So plain format is used when a dnsmasq process is running and it still
+    loads ``/etc/hosts`` (no ``no-hosts``). resolv.conf is ignored: upstream
+    nameservers there do not mean dnsmasq is unused for hosts.
 
     Also prefer one hostname per address line in that mode.
 

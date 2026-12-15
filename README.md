@@ -23,10 +23,10 @@ DESTDIR=/tmp/stage meson install -C build
 
 ### Plain hosts format (dnsmasq)
 
-When resolv.conf points at loopback DNS and *dnsmasq* loads `/etc/hosts`
-(no `no-hosts`), `edhosts -b` writes **unindented** records: dnsmasq
-requires the address at column 0 (glibc/`nss_files` and musl skip leading
-blanks). Multi-alias lines may also be split. Override with
+When *dnsmasq* is running and loads `/etc/hosts` (no `no-hosts`),
+`edhosts -b` writes **unindented** records: dnsmasq requires the address
+at column 0 (glibc/`nss_files` and musl skip leading blanks). resolv.conf
+is ignored. Multi-alias lines may also be split. Override with
 `HOSTSDIR_ONE_NAME=0` / `HOSTSDIR_PLAIN_HOSTS=0`.
 
 ### Watch service
