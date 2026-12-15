@@ -49,11 +49,12 @@ wait_event() {
 		timeout_args="-t $1"
 	fi
 	# Exclude compiled a.out and edhosts mkstemp files to avoid rebuild loops.
+	# inotify-tools (incl. OpenWrt 3.20) only honors the *last* --exclude; use one
+	# alternation. Keep @a.out as a path-level exclude when supported.
 	# shellcheck disable=SC2086
 	"$WAIT" -qq -r \
 		@"$HOSTSDIR/a.out" \
-		--exclude '(/|^)a\.out$' \
-		--exclude 'edhosts-' \
+		--exclude '(/|^)a\.out$|edhosts-' \
 		-e modify,create,delete,move,close_write \
 		$timeout_args \
 		"$HOSTSDIR"
