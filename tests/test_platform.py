@@ -39,10 +39,28 @@ class UseEmbeddedFormatTests(unittest.TestCase):
             ):
                 self.assertFalse(plat.use_embedded_hosts_format())
             with (
+                mock.patch.object(plat, "needs_plain_hosts_for_macos", return_value=False),
                 mock.patch.object(plat, "dnsmasq_running", return_value=False),
                 mock.patch.object(plat, "dnsmasq_loads_etc_hosts", return_value=True),
             ):
                 # Package present / conf says load hosts, but not in use.
+                self.assertFalse(plat.use_embedded_hosts_format())
+
+    def test_detects_macos_plain_hosts(self) -> None:
+        with mock.patch.dict(os.environ, {}, clear=False):
+            for k in ("HOSTSDIR_PLAIN_HOSTS", "HOSTSDIR_ONE_NAME", "EDHOSTS_ONE_NAME"):
+                os.environ.pop(k, None)
+            with (
+                mock.patch.object(plat.sys, "platform", "darwin"),
+                mock.patch.object(plat, "dnsmasq_running", return_value=False),
+            ):
+                self.assertTrue(plat.needs_plain_hosts_for_macos())
+                self.assertTrue(plat.use_embedded_hosts_format())
+            with (
+                mock.patch.object(plat.sys, "platform", "linux"),
+                mock.patch.object(plat, "dnsmasq_running", return_value=False),
+            ):
+                self.assertFalse(plat.needs_plain_hosts_for_macos())
                 self.assertFalse(plat.use_embedded_hosts_format())
 
 

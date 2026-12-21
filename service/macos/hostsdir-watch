@@ -1,0 +1,27 @@
+#!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# macOS hostsdir-watch: rebuild /etc/hosts.d/a.out and flush mDNSResponder cache.
+# Supports `--once` (for launchd WatchPaths) or continuous `fswatch` mode.
+
+HOSTSDIR="${EDHOSTS_DIR:-/etc/hosts.d}"
+export PATH="/usr/local/bin:/opt/homebrew/bin:/opt/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
+
+rebuild() {
+	/usr/local/bin/edhosts -b "$HOSTSDIR" || return 1
+	dscacheutil -flushcache 2>/dev/null || true
+	killall -HUP mDNSResponder 2>/dev/null || true
+}
+
+if [ "${1:-}" = "--once" ]; then
+	rebuild
+	exit $?
+fi
+
+if command -v fswatch >/dev/null 2>&1; then
+	rebuild || true
+	exec fswatch -o -e 'a\.out$' -e 'edhosts-' "$HOSTSDIR" | while read -r _; do
+		rebuild || true
+	done
+else
+	rebuild
+fi

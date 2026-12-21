@@ -1,0 +1,26 @@
+#!/bin/sh
+# SPDX-License-Identifier: AGPL-3.0-or-later
+# macOS pkg postinstall: link /etc/hosts -> hosts.d/a.out, compile, and enable launchd watcher.
+set -e
+
+mkdir -p /etc/hosts.d
+
+if [ -f /etc/hosts ] && [ ! -L /etc/hosts ]; then
+	cp /etc/hosts /etc/hosts.orig.bak
+	rm -f /etc/hosts
+fi
+ln -sfn hosts.d/a.out /etc/hosts
+
+/usr/local/bin/edhosts -b /etc/hosts.d || true
+dscacheutil -flushcache 2>/dev/null || true
+killall -HUP mDNSResponder 2>/dev/null || true
+
+PLIST="/Library/LaunchDaemons/net.bodz.hostsdir-watch.plist"
+if [ -f "$PLIST" ]; then
+	chown root:wheel "$PLIST"
+	chmod 644 "$PLIST"
+	launchctl bootout system "$PLIST" 2>/dev/null || true
+	launchctl bootstrap system "$PLIST" 2>/dev/null || true
+	launchctl enable system/net.bodz.hostsdir-watch 2>/dev/null || true
+fi
+exit 0

@@ -5,6 +5,7 @@ from __future__ import annotations
 
 import os
 import re
+import sys
 from pathlib import Path
 
 def _env_bool(name: str) -> bool | None:
@@ -129,6 +130,11 @@ def needs_plain_hosts_for_dnsmasq() -> bool:
     return dnsmasq_loads_etc_hosts()
 
 
+def needs_plain_hosts_for_macos() -> bool:
+    """macOS mDNSResponder / getaddrinfo requires column-0 addresses in /etc/hosts."""
+    return sys.platform == "darwin"
+
+
 def use_embedded_hosts_format() -> bool:
     """Whether compiled hosts must use a column-0 / plain hosts(5) layout.
 
@@ -136,9 +142,10 @@ def use_embedded_hosts_format() -> bool:
 
     - glibc ``nss_files`` / musl ``getaddrinfo``: skip leading blanks
     - **dnsmasq**: requires the address at column 0 when loading ``/etc/hosts``
+    - **macOS (darwin)**: ``mDNSResponder`` / ``getaddrinfo`` rejects indented lines
 
-    So plain format is used when a dnsmasq process is running and it still
-    loads ``/etc/hosts`` (no ``no-hosts``). resolv.conf is ignored: upstream
+    So plain format is used on macOS, or when a dnsmasq process is running and it
+    still loads ``/etc/hosts`` (no ``no-hosts``). resolv.conf is ignored: upstream
     nameservers there do not mean dnsmasq is unused for hosts.
 
     Also prefer one hostname per address line in that mode.
@@ -151,7 +158,7 @@ def use_embedded_hosts_format() -> bool:
         if forced is not None:
             return forced
 
-    return needs_plain_hosts_for_dnsmasq()
+    return needs_plain_hosts_for_macos() or needs_plain_hosts_for_dnsmasq()
 
 
 # Back-compat alias.
