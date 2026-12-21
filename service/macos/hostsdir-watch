@@ -4,15 +4,11 @@
 # Supports `--once` (for launchd WatchPaths) or continuous `fswatch` mode.
 
 HOSTSDIR="${EDHOSTS_DIR:-/etc/hosts.d}"
+HOSTS_OUT="${HOSTSDIR_OUTPUT:-/etc/hosts}"
 export PATH="/usr/local/bin:/opt/homebrew/bin:/opt/local/bin:/usr/bin:/bin:/usr/sbin:/sbin:$PATH"
 
 rebuild() {
-	/usr/local/bin/edhosts -b "$HOSTSDIR" || return 1
-	# macOS mDNSResponder requires /etc/hosts to be a regular file (not a symlink).
-	if [ -L /etc/hosts ]; then
-		rm -f /etc/hosts
-	fi
-	install -m 644 -o root -g wheel "$HOSTSDIR/a.out" /etc/hosts || return 1
+	/usr/local/bin/edhosts -b -o "$HOSTS_OUT" "$HOSTSDIR" || return 1
 	dscacheutil -flushcache 2>/dev/null || true
 	killall -HUP mDNSResponder 2>/dev/null || true
 }

@@ -4,6 +4,7 @@
 # Intentionally avoids `set -e`: inotifywait uses exit 2 for --timeout.
 
 HOSTSDIR="${EDHOSTS_DIR:-/etc/hosts.d}"
+HOSTS_OUT="${HOSTSDIR_OUTPUT:-/etc/hosts}"
 DEBOUNCE_SEC="${HOSTSDIR_WATCH_DEBOUNCE:-1}"
 
 find_waiter() {
@@ -26,8 +27,8 @@ log() {
 
 rebuild() {
 	if command -v edhosts >/dev/null 2>&1; then
-		edhosts -b "$HOSTSDIR" || {
-			log "edhosts -b failed"
+		edhosts -b -o "$HOSTS_OUT" "$HOSTSDIR" || {
+			log "edhosts -b -o $HOSTS_OUT failed"
 			return 1
 		}
 	elif command -v make >/dev/null 2>&1; then

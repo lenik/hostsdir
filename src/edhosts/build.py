@@ -33,12 +33,12 @@ def _emit_lines(line: str, *, one_name: bool) -> list[str]:
     return [line]
 
 
-def build_a_out(srcdir: Path) -> None:
-    """Concatenate hosts.local + fragment tree into SRCDIR/a.out."""
+def build_a_out(srcdir: Path, out: Path | None = None) -> None:
+    """Concatenate hosts.local + fragment tree into OUT (default: SRCDIR/a.out)."""
     if not srcdir.is_dir():
         die(_("not a directory: {srcdir}").format(srcdir=srcdir))
 
-    out = srcdir / "a.out"
+    out = out if out is not None else (srcdir / "a.out")
     log1(_("compile {path} ...").format(path=out))
 
     # OpenWrt dnsmasq requires address at column 0 (no leading indent).
@@ -64,15 +64,17 @@ def build_a_out(srcdir: Path) -> None:
                 chunks.append(f"{line_prefix}{out_line}\n")
         chunks.append("\n")
 
-    fd, tmp_name = tempfile.mkstemp(prefix="edhosts-", dir=str(srcdir))
+    fd, tmp_name = tempfile.mkstemp(prefix="edhosts-", dir=str(out.parent))
     try:
         with os.fdopen(fd, "w", encoding="utf-8") as fh:
             fh.write("".join(chunks))
-        if out.exists():
+        if out.is_symlink():
+            out.unlink()
+        elif out.exists():
             out.chmod(0o644)
             out.unlink()
         os.replace(tmp_name, out)
-        out.chmod(0o444)
+        out.chmod(0o444 if out.name == "a.out" else 0o644)
     except Exception:
         try:
             os.unlink(tmp_name)

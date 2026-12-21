@@ -158,11 +158,12 @@ def _extract_addrs_names(argv: list[str]) -> tuple[list[str], str | None, list[s
 
 def parse_options(
     argv: list[str],
-) -> tuple[str | None, str, bool | None, bool, list[str]]:
+) -> tuple[str | None, str, bool | None, bool, str | None, list[str]]:
     mode: str | None = None
     group = ""
     interactive_set: bool | None = None
     force = False
+    output: str | None = None
     entries: list[str] = []
     i = 0
     while i < len(argv):
@@ -185,6 +186,13 @@ def parse_options(
             mode = "list"
         elif a in ("-b", "--build"):
             mode = "build"
+        elif a in ("-o", "--output"):
+            i += 1
+            if i >= len(argv):
+                die(_("{opt} needs a value").format(opt=a))
+            output = argv[i]
+        elif a.startswith("--output="):
+            output = a.split("=", 1)[1]
         elif a in ("-g", "--group"):
             i += 1
             if i >= len(argv):
@@ -209,7 +217,7 @@ def parse_options(
         else:
             entries.append(a)
         i += 1
-    return mode, group, interactive_set, force, entries
+    return mode, group, interactive_set, force, output, entries
 
 
 def main(argv: list[str] | None = None, *, version: str | None = None) -> int:
@@ -221,7 +229,7 @@ def main(argv: list[str] | None = None, *, version: str | None = None) -> int:
     init_i18n(argv[0] if argv else "edhosts")
 
     rest, pending_mode, pending_entries = _extract_addrs_names(argv[1:])
-    mode, group, interactive_set, force, entries = parse_options(rest)
+    mode, group, interactive_set, force, output, entries = parse_options(rest)
 
     if pending_mode:
         if mode is not None and mode != pending_mode and mode != "delete":
@@ -263,9 +271,9 @@ def main(argv: list[str] | None = None, *, version: str | None = None) -> int:
         do_list(hostsdir, entries, group)
     elif mode == "build":
         if len(entries) > 1:
-            die(_("usage: edhosts -b/--build [SRCDIR]"))
+            die(_("usage: edhosts -b/--build [-o OUT] [SRCDIR]"))
         src = Path(entries[0]) if entries else hostsdir
-        build_a_out(src)
+        build_a_out(src, out=Path(output) if output else None)
     else:
         die(_("internal: unknown mode {mode}").format(mode=mode))
     return 0

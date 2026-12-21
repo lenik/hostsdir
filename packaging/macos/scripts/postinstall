@@ -12,8 +12,7 @@ if [ -L /etc/hosts ]; then
 	rm -f /etc/hosts
 fi
 
-/usr/local/bin/edhosts -b /etc/hosts.d || true
-[ -f /etc/hosts.d/a.out ] && install -m 644 -o root -g wheel /etc/hosts.d/a.out /etc/hosts || true
+/usr/local/bin/edhosts -b -o /etc/hosts /etc/hosts.d || true
 dscacheutil -flushcache 2>/dev/null || true
 killall -HUP mDNSResponder 2>/dev/null || true
 
