@@ -5,13 +5,15 @@ set -e
 
 mkdir -p /etc/hosts.d
 
-if [ -f /etc/hosts ] && [ ! -L /etc/hosts ]; then
+if [ -f /etc/hosts ] && [ ! -L /etc/hosts ] && [ ! -f /etc/hosts.orig.bak ]; then
 	cp /etc/hosts /etc/hosts.orig.bak
+fi
+if [ -L /etc/hosts ]; then
 	rm -f /etc/hosts
 fi
-ln -sfn hosts.d/a.out /etc/hosts
 
 /usr/local/bin/edhosts -b /etc/hosts.d || true
+[ -f /etc/hosts.d/a.out ] && install -m 644 -o root -g wheel /etc/hosts.d/a.out /etc/hosts || true
 dscacheutil -flushcache 2>/dev/null || true
 killall -HUP mDNSResponder 2>/dev/null || true
 

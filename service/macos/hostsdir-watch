@@ -8,6 +8,11 @@ export PATH="/usr/local/bin:/opt/homebrew/bin:/opt/local/bin:/usr/bin:/bin:/usr/
 
 rebuild() {
 	/usr/local/bin/edhosts -b "$HOSTSDIR" || return 1
+	# macOS mDNSResponder requires /etc/hosts to be a regular file (not a symlink).
+	if [ -L /etc/hosts ]; then
+		rm -f /etc/hosts
+	fi
+	install -m 644 -o root -g wheel "$HOSTSDIR/a.out" /etc/hosts || return 1
 	dscacheutil -flushcache 2>/dev/null || true
 	killall -HUP mDNSResponder 2>/dev/null || true
 }
